@@ -9,8 +9,7 @@ const TELEMETRY_DATA = [
         name: 'Adaptive Front Wing',
         category: 'Aerodynamics',
         emoji: '🪽',
-        image: '',
-        wikiTitle: 'Front wing',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlrXAeySTyCZrRKUsrEuvHsuyJH4TB1DO8wq5Rg6UmHQ&s=10',
         description: 'Multi-element front wing that adjusts angle of attack dynamically',
         technicalSpecs: {
             'Drag Reduction': '8-15% depending on configuration',
@@ -27,8 +26,7 @@ const TELEMETRY_DATA = [
         name: 'DRS Flap System',
         category: 'Aerodynamics',
         emoji: '⬆️',
-        image: '',
-        wikiTitle: 'Drag reduction system',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzwbuWIhhJdjzGZ_Qn6z3Xsgd6kX9_0qaRCRnGz0WOLA&s=10',
         description: 'Drag Reduction System flap for straightaway speed advantage',
         technicalSpecs: {
             'Drag Reduction': '25-30% in DRS zones',
@@ -45,8 +43,7 @@ const TELEMETRY_DATA = [
         name: 'Active Suspension System',
         category: 'Suspension',
         emoji: '⬆️⬇️',
-        image: '',
-        wikiTitle: 'Active suspension',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3AX5kHL8pU6drGGuIt41YUD0IBQlHYCniexr3RP_Shg&s=10',
         description: 'Adjustable suspension that modifies ride height and aerodynamic balance dynamically',
         technicalSpecs: {
             'Ride Height Variation': '±10-15mm adjustable',
@@ -63,8 +60,7 @@ const TELEMETRY_DATA = [
         name: 'Carbon Ceramic Brake System',
         category: 'Suspension',
         emoji: '🛑',
-        image: '',
-        wikiTitle: 'Carbon-ceramic brake',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTt-Hax1nDfoXdcRRUeiLYUqZBaU7pFcOfjgebTGgA2_A&s=10',
         description: 'High-performance braking system utilizing carbon-ceramic composite rotors',
         technicalSpecs: {
             'Rotor Temperature': '1000-1100°C operational range',
@@ -81,8 +77,7 @@ const TELEMETRY_DATA = [
         name: 'Hybrid Energy Recovery System (ERS)',
         category: 'Powertrain',
         emoji: '🔋',
-        image: '',
-        wikiTitle: 'Energy recovery system',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTf4J1eXOTIn-eT6bEmvKIctJK2Z_Hh_Ecl8RcjbFGt8g&s=10',
         description: 'Dual-motor system recovering kinetic and thermal energy; stores up to 4 MJ per lap',
         technicalSpecs: {
             'Harvested Power': '120 kW maximum deployment',
@@ -98,8 +93,7 @@ const TELEMETRY_DATA = [
         name: 'V6 Turbo Hybrid Powerplant',
         category: 'Powertrain',
         emoji: '⚙️',
-        image: '',
-        wikiTitle: 'Formula One engines',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVBbfSHu8D3xw33E0wrpsCObUcKsWLbDcOFPR9rJ9jMw&s=10',
         description: 'Modern turbocharged V6 with hybrid electrical assist; produces 1050 HP combined',
         technicalSpecs: {
             'Engine Displacement': '1600cc',
@@ -116,8 +110,7 @@ const TELEMETRY_DATA = [
         name: 'Double Wishbone Suspension',
         category: 'Suspension',
         emoji: '🔗',
-        image: '',
-        wikiTitle: 'Double wishbone suspension',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4TpX-_bINEkmGsu48yDw4WgP2ufvx9O1KfpV9eK1Dzg&s=10',
         description: 'Advanced independent suspension geometry optimizing camber and caster changes',
         technicalSpecs: {
             'Design Type': 'Double A-arm configuration',
@@ -134,8 +127,7 @@ const TELEMETRY_DATA = [
         name: 'Pirelli Sport Compound Tires',
         category: 'Tires',
         emoji: '🛞',
-        image: '',
-        wikiTitle: 'Formula One tyres',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVv5YOE1NSWDZArhY5OtwckBHnRW_Y_C5a6nVQT7P7Bg&s=10',
         description: 'Precision-engineered tires with compound variation; Soft, Medium, Hard, Intermediate, Wet',
         technicalSpecs: {
             'Compounds': '5 distinct formulations',
@@ -152,8 +144,7 @@ const TELEMETRY_DATA = [
         name: 'Active DRS + Suspension Integration',
         category: 'Aerodynamics',
         emoji: '🔄',
-        image: '',
-        wikiTitle: 'Drag reduction system',
+        image: 'https://storage.googleapis.com/the-race-com.appspot.com/1/2023/05/Mercedes-DRS-image.jpeg',
         description: 'Integrated system combining DRS activation with suspension height adjustment',
         technicalSpecs: {
             'Deployment Sync': 'DRS flap + ride height lower synchronized',
@@ -170,8 +161,7 @@ const TELEMETRY_DATA = [
         name: 'Differential Lock Control System',
         category: 'Suspension',
         emoji: '⚡',
-        image: '',
-        wikiTitle: 'Differential (mechanical device)',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/c/c9/ARB_Air_Locking_Differential_%28RLH%29.JPG',
         description: 'Electronic differential managing power distribution; crucial for corner exit traction',
         technicalSpecs: {
             'Lock Percentage': '0-100% adjustable mid-corner',
@@ -188,8 +178,7 @@ const TELEMETRY_DATA = [
         name: 'Advanced Telemetry Package',
         category: 'Suspension',
         emoji: '📊',
-        image: '',
-        wikiTitle: 'Telemetry',
+        image: 'https://www.indycar.com/-/media/IndyCar/News/Standard/2023/03/03-02-EMTelemetry-Detail.jpg',
         description: '200+ sensor network streaming real-time data; enables live engineering decisions',
         technicalSpecs: {
             'Sensors': '200+ across vehicle',
@@ -206,8 +195,7 @@ const TELEMETRY_DATA = [
         name: 'MGU-H Turbo Recovery',
         category: 'Powertrain',
         emoji: '🌪️',
-        image: '',
-        wikiTitle: 'Motor generator unit',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdAeyk3ZeQItwW0g0u3J5Y1pC8itkEsBwLqHDDDsueEQ&s=10',
         description: 'Motor-Generator Unit on turbo shaft harvesting heat and kinetic energy',
         technicalSpecs: {
             'Harvested Power': '60-120 kW deployment',
@@ -224,8 +212,7 @@ const TELEMETRY_DATA = [
         name: 'Carbon-Carbon Brake Ducts',
         category: 'Suspension',
         emoji: '❄️',
-        image: '',
-        wikiTitle: 'Brake duct',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJSHYaNXjMARu5c5cHkvBr_F_atY9dcc4r2eUjdhgBo-J-m4n1jvCLDEfW&s=10',
         description: 'Specialized ducting channeling air through front brake package; manages temperatures',
         technicalSpecs: {
             'Ducting Material': 'Carbon-carbon channels',
@@ -242,8 +229,7 @@ const TELEMETRY_DATA = [
         name: 'Electronic Steering System',
         category: 'Suspension',
         emoji: '🎯',
-        image: '',
-        wikiTitle: 'Power steering',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWv-GV-jC-vNTtCQAEFcSzUuw3z6QvfvHGREaTWl1Yke24Mc3s6Pm88GU&s=10',
         description: 'Electronic steering with adjustable ratio and feedback; 350+ controllable parameters',
         technicalSpecs: {
             'Steering Ratio': 'Variable 12:1 to 20:1 adjustable',
@@ -260,8 +246,7 @@ const TELEMETRY_DATA = [
         name: 'Hybrid Power Unit Integration',
         category: 'Powertrain',
         emoji: '⚡🔧',
-        image: '',
-        wikiTitle: 'Hybrid vehicle drivetrain',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmnkk6OWBs4mCeG7SOm_x2pH7lSE4EKvNOqH4Zb0-fQu09p0029CC7XS7V&s=10',
         description: 'Complete integration of ICE, turbocharger, and ERS systems for optimal performance',
         technicalSpecs: {
             'System Complexity': '12,000+ individual components',
@@ -935,6 +920,9 @@ class F1ImageService {
     static MAP_BASE = 'https://media.formula1.com/image/upload/c_fit,h_420,q_auto/content/dam/fom-website/2018-redesign-assets/Circuit%20maps%2016x9/';
 
     static getCardImage(circuit) {
+        if (circuit?.image) {
+        return circuit.image;
+        }
         if (circuit?.f1CardSlug) {
             return `${this.CARD_BASE}${circuit.f1CardSlug}.webp`;
         }
