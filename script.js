@@ -1,5 +1,5 @@
 // ===========================
-// F1 DATA DEFINITIONS
+// F1 DATA DEFINITIONS WITH IMAGES
 // ===========================
 
 const CIRCUITS_DATA = [
@@ -12,6 +12,8 @@ const CIRCUITS_DATA = [
         length: 3.337,
         turns: 19,
         emoji: '🏎️',
+        image: '',
+        wikiTitle: 'Circuit de Monaco',
         description: 'The most prestigious and iconic F1 circuit, featuring narrow street-level racing.',
         characteristics: [
             'Tight corners requiring precision',
@@ -40,6 +42,8 @@ const CIRCUITS_DATA = [
         length: 5.793,
         turns: 11,
         emoji: '⚡',
+        image: '',
+        wikiTitle: 'Autodromo Nazionale Monza',
         description: 'The fastest circuit on the calendar, demanding high-speed aero and powerful engines.',
         characteristics: [
             'Highest average speeds on calendar',
@@ -68,6 +72,8 @@ const CIRCUITS_DATA = [
         length: 7.004,
         turns: 19,
         emoji: '🌧️',
+        image: '',
+        wikiTitle: 'Circuit de Spa-Francorchamps',
         description: 'A high-speed road course famous for weather variability and demand for aerodynamic balance.',
         characteristics: [
             'Long straights and high-speed corners',
@@ -96,6 +102,8 @@ const CIRCUITS_DATA = [
         length: 5.891,
         turns: 18,
         emoji: '🏁',
+        image: '',
+        wikiTitle: 'Silverstone Circuit',
         description: 'Home of British motorsport; fast road course with flowing corners and variable weather.',
         characteristics: [
             'Fast, flowing layout',
@@ -124,6 +132,8 @@ const CIRCUITS_DATA = [
         length: 4.361,
         turns: 13,
         emoji: '🍁',
+        image: '',
+        wikiTitle: 'Circuit Gilles Villeneuve',
         description: 'A hybrid street circuit combining permanent infrastructure with street elements.',
         characteristics: [
             'Mix of street and permanent circuit',
@@ -152,6 +162,8 @@ const CIRCUITS_DATA = [
         length: 5.807,
         turns: 18,
         emoji: '🗾',
+        image: '',
+        wikiTitle: 'Suzuka Circuit',
         description: 'One of the greatest circuits; figure-eight layout demands precise car control and balance.',
         characteristics: [
             'Figure-eight layout',
@@ -180,6 +192,8 @@ const CIRCUITS_DATA = [
         length: 5.303,
         turns: 16,
         emoji: '🦘',
+        image: '',
+        wikiTitle: 'Albert Park Circuit',
         description: 'Street circuit used only for F1; variable conditions and sandy surface.',
         characteristics: [
             'Park-based street circuit',
@@ -208,6 +222,8 @@ const CIRCUITS_DATA = [
         length: 5.515,
         turns: 20,
         emoji: '🇺🇸',
+        image: '',
+        wikiTitle: 'Circuit of the Americas',
         description: 'Modern F1 facility with elevation changes and combination corners.',
         characteristics: [
             'Modern facility with elevation changes',
@@ -229,13 +245,15 @@ const CIRCUITS_DATA = [
     },
     {
         id: 9,
-        name: 'Autodromo José María de Azcárraga',
+        name: 'Autódromo Hermanos Rodríguez',
         country: 'Mexico',
         type: 'Permanent',
         founded: 1962,
         length: 4.304,
         turns: 17,
         emoji: '🇲🇽',
+        image: '',
+        wikiTitle: 'Autódromo Hermanos Rodríguez',
         description: 'High-altitude circuit in Mexico City; unique aerodynamic challenges.',
         characteristics: [
             'High altitude (2,250m)',
@@ -264,6 +282,8 @@ const CIRCUITS_DATA = [
         length: 4.381,
         turns: 14,
         emoji: '🇭🇺',
+        image: '',
+        wikiTitle: 'Hungaroring',
         description: 'Tight, technical circuit with minimal overtaking; demanding tire management.',
         characteristics: [
             'Tight corners with minimal straightaways',
@@ -292,6 +312,8 @@ const CIRCUITS_DATA = [
         length: 5.065,
         turns: 23,
         emoji: '🌃',
+        image: '',
+        wikiTitle: 'Marina Bay Street Circuit',
         description: 'Night race on tight street circuit; physically and mentally demanding.',
         characteristics: [
             'Night-time street racing',
@@ -320,6 +342,8 @@ const CIRCUITS_DATA = [
         length: 5.554,
         turns: 21,
         emoji: '🏜️',
+        image: '',
+        wikiTitle: 'Yas Marina Circuit',
         description: 'Modern desert circuit; variable conditions and long straights.',
         characteristics: [
             'Modern facility in desert',
@@ -341,13 +365,15 @@ const CIRCUITS_DATA = [
     },
     {
         id: 13,
-        name: 'Nürburgring',
+        name: 'Nürburgring (GP-Strecke)',
         country: 'Germany',
         type: 'Permanent',
         founded: 2001,
         length: 4.574,
         turns: 17,
         emoji: '🏛️',
+        image: '',
+        wikiTitle: 'Nürburgring',
         description: 'Technical test track featuring a modern design for development and testing.',
         characteristics: [
             'Modern track layout',
@@ -369,13 +395,15 @@ const CIRCUITS_DATA = [
     },
     {
         id: 14,
-        name: 'São Paulo Grand Prix',
+        name: 'Interlagos - Autódromo José Carlos Pace',
         country: 'Brazil',
         type: 'Street',
         founded: 1990,
         length: 4.309,
         turns: 15,
         emoji: '🇧🇷',
+        image: '',
+        wikiTitle: 'Autódromo José Carlos Pace',
         description: 'Tight urban circuit with weather challenges and demanding conditions.',
         characteristics: [
             'Tight street circuit',
@@ -404,6 +432,8 @@ const CIRCUITS_DATA = [
         length: 6.003,
         turns: 18,
         emoji: '🏗️',
+        image: '',
+        wikiTitle: 'Baku City Circuit',
         description: 'Street circuit with long straights and demanding technical sections.',
         characteristics: [
             'Long main straight',
@@ -431,6 +461,8 @@ const TELEMETRY_DATA = [
         name: 'Adaptive Front Wing',
         category: 'Aerodynamics',
         emoji: '🪽',
+        image: '',
+        wikiTitle: 'Front wing',
         description: 'Multi-element front wing that adjusts angle of attack dynamically',
         technicalSpecs: {
             'Drag Reduction': '8-15% depending on configuration',
@@ -447,6 +479,8 @@ const TELEMETRY_DATA = [
         name: 'DRS Flap System',
         category: 'Aerodynamics',
         emoji: '⬆️',
+        image: '',
+        wikiTitle: 'Drag reduction system',
         description: 'Drag Reduction System flap for straightaway speed advantage',
         technicalSpecs: {
             'Drag Reduction': '25-30% in DRS zones',
@@ -463,6 +497,8 @@ const TELEMETRY_DATA = [
         name: 'Active Suspension System',
         category: 'Suspension',
         emoji: '⬆️⬇️',
+        image: '',
+        wikiTitle: 'Active suspension',
         description: 'Adjustable suspension that modifies ride height and aerodynamic balance dynamically',
         technicalSpecs: {
             'Ride Height Variation': '±10-15mm adjustable',
@@ -479,6 +515,8 @@ const TELEMETRY_DATA = [
         name: 'Carbon Ceramic Brake System',
         category: 'Suspension',
         emoji: '🛑',
+        image: '',
+        wikiTitle: 'Carbon-ceramic brake',
         description: 'High-performance braking system utilizing carbon-ceramic composite rotors',
         technicalSpecs: {
             'Rotor Temperature': '1000-1100°C operational range',
@@ -495,6 +533,8 @@ const TELEMETRY_DATA = [
         name: 'Hybrid Energy Recovery System (ERS)',
         category: 'Powertrain',
         emoji: '🔋',
+        image: '',
+        wikiTitle: 'Energy recovery system',
         description: 'Dual-motor system recovering kinetic and thermal energy; stores up to 4 MJ per lap',
         technicalSpecs: {
             'Harvested Power': '120 kW maximum deployment',
@@ -510,6 +550,8 @@ const TELEMETRY_DATA = [
         name: 'V6 Turbo Hybrid Powerplant',
         category: 'Powertrain',
         emoji: '⚙️',
+        image: '',
+        wikiTitle: 'Formula One engines',
         description: 'Modern turbocharged V6 with hybrid electrical assist; produces 1050 HP combined',
         technicalSpecs: {
             'Engine Displacement': '1600cc',
@@ -526,6 +568,8 @@ const TELEMETRY_DATA = [
         name: 'Double Wishbone Suspension',
         category: 'Suspension',
         emoji: '🔗',
+        image: '',
+        wikiTitle: 'Double wishbone suspension',
         description: 'Advanced independent suspension geometry optimizing camber and caster changes',
         technicalSpecs: {
             'Design Type': 'Double A-arm configuration',
@@ -542,6 +586,8 @@ const TELEMETRY_DATA = [
         name: 'Pirelli Sport Compound Tires',
         category: 'Tires',
         emoji: '🛞',
+        image: '',
+        wikiTitle: 'Formula One tyres',
         description: 'Precision-engineered tires with compound variation; Soft, Medium, Hard, Intermediate, Wet',
         technicalSpecs: {
             'Compounds': '5 distinct formulations',
@@ -558,6 +604,8 @@ const TELEMETRY_DATA = [
         name: 'Active DRS + Suspension Integration',
         category: 'Aerodynamics',
         emoji: '🔄',
+        image: '',
+        wikiTitle: 'Drag reduction system',
         description: 'Integrated system combining DRS activation with suspension height adjustment',
         technicalSpecs: {
             'Deployment Sync': 'DRS flap + ride height lower synchronized',
@@ -574,6 +622,8 @@ const TELEMETRY_DATA = [
         name: 'Differential Lock Control System',
         category: 'Suspension',
         emoji: '⚡',
+        image: '',
+        wikiTitle: 'Differential (mechanical device)',
         description: 'Electronic differential managing power distribution; crucial for corner exit traction',
         technicalSpecs: {
             'Lock Percentage': '0-100% adjustable mid-corner',
@@ -590,6 +640,8 @@ const TELEMETRY_DATA = [
         name: 'Advanced Telemetry Package',
         category: 'Suspension',
         emoji: '📊',
+        image: '',
+        wikiTitle: 'Telemetry',
         description: '200+ sensor network streaming real-time data; enables live engineering decisions',
         technicalSpecs: {
             'Sensors': '200+ across vehicle',
@@ -606,6 +658,8 @@ const TELEMETRY_DATA = [
         name: 'MGU-H Turbo Recovery',
         category: 'Powertrain',
         emoji: '🌪️',
+        image: '',
+        wikiTitle: 'Motor generator unit',
         description: 'Motor-Generator Unit on turbo shaft harvesting heat and kinetic energy',
         technicalSpecs: {
             'Harvested Power': '60-120 kW deployment',
@@ -622,6 +676,8 @@ const TELEMETRY_DATA = [
         name: 'Carbon-Carbon Brake Ducts',
         category: 'Suspension',
         emoji: '❄️',
+        image: '',
+        wikiTitle: 'Brake duct',
         description: 'Specialized ducting channeling air through front brake package; manages temperatures',
         technicalSpecs: {
             'Ducting Material': 'Carbon-carbon channels',
@@ -638,6 +694,8 @@ const TELEMETRY_DATA = [
         name: 'Electronic Steering System',
         category: 'Suspension',
         emoji: '🎯',
+        image: '',
+        wikiTitle: 'Power steering',
         description: 'Electronic steering with adjustable ratio and feedback; 350+ controllable parameters',
         technicalSpecs: {
             'Steering Ratio': 'Variable 12:1 to 20:1 adjustable',
@@ -654,6 +712,8 @@ const TELEMETRY_DATA = [
         name: 'Hybrid Power Unit Integration',
         category: 'Powertrain',
         emoji: '⚡🔧',
+        image: '',
+        wikiTitle: 'Hybrid vehicle drivetrain',
         description: 'Complete integration of ICE, turbocharger, and ERS systems for optimal performance',
         technicalSpecs: {
             'System Complexity': '12,000+ individual components',
@@ -668,7 +728,7 @@ const TELEMETRY_DATA = [
 ];
 
 // ===========================
-// UI MANAGER CLASS
+// UI MANAGER CLASS - FIXED PAGINATION
 // ===========================
 
 class UIManager {
@@ -678,24 +738,55 @@ class UIManager {
         this.filteredData = [];
         this.allData = [];
         this.currentFilter = '';
+        this.pageType = 'circuits'; // Track which page we're on
+    }
+
+    _cardPlaceholderDataUri() {
+        // Small inline SVG so we don't depend on external placeholder services.
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#0f0f0f"/>
+      <stop offset="1" stop-color="#1a1a1a"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#g)"/>
+  <text x="50%" y="50%" fill="#dc0000" font-family="Segoe UI, Arial, sans-serif" font-size="44" text-anchor="middle" dominant-baseline="middle">F1 Analysis</text>
+</svg>`;
+        return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
+    async _resolveWikiImagesWithin(rootEl) {
+        if (!rootEl) return;
+        const imgs = Array.from(rootEl.querySelectorAll('img[data-wiki-title]'));
+        if (imgs.length === 0) return;
+
+        await Promise.all(imgs.map(async (img) => {
+            const title = img.getAttribute('data-wiki-title');
+            if (!title) return;
+            const url = await WikiImageService.getImageUrl(title);
+            if (url) img.src = url;
+        }));
     }
 
     renderCircuits() {
+        this.pageType = 'circuits';
         this.allData = CIRCUITS_DATA;
         this.filteredData = CIRCUITS_DATA;
         this.currentPage = 1;
         this._renderCircuitCards();
-        this._renderPagination('paginationContainer', () => this._renderCircuitCards());
+        this._renderPagination('paginationContainer');
         this.setupSearch();
         this.setupFilter();
     }
 
     renderTelemetry() {
+        this.pageType = 'telemetry';
         this.allData = TELEMETRY_DATA;
         this.filteredData = TELEMETRY_DATA;
         this.currentPage = 1;
         this._renderTelemetryCards();
-        this._renderPagination('telemetryPaginationContainer', () => this._renderTelemetryCards());
+        this._renderPagination('telemetryPaginationContainer');
         this.setupTelemetryFilter();
     }
 
@@ -714,7 +805,7 @@ class UIManager {
             });
 
             this._renderCircuitCards();
-            this._renderPagination('paginationContainer', () => this._renderCircuitCards());
+            this._renderPagination('paginationContainer');
         });
     }
 
@@ -733,7 +824,7 @@ class UIManager {
             }
 
             this._renderCircuitCards();
-            this._renderPagination('paginationContainer', () => this._renderCircuitCards());
+            this._renderPagination('paginationContainer');
         });
     }
 
@@ -752,7 +843,7 @@ class UIManager {
             }
 
             this._renderTelemetryCards();
-            this._renderPagination('telemetryPaginationContainer', () => this._renderTelemetryCards());
+            this._renderPagination('telemetryPaginationContainer');
         });
     }
 
@@ -776,11 +867,15 @@ class UIManager {
             return;
         }
 
+        const placeholder = this._cardPlaceholderDataUri();
         container.innerHTML = paginated.map(circuit => `
             <div class="col-lg-4 col-md-6">
                 <div class="circuit-card" onclick="uiManager.showCircuitModal(${circuit.id})" 
                      data-bs-toggle="modal" data-bs-target="#circuitModal">
-                    <div class="card-header-img">${circuit.emoji}</div>
+                    <div class="card-image-wrapper">
+                        <img src="${circuit.image || placeholder}" data-wiki-title="${circuit.wikiTitle || ''}" alt="${circuit.name}" class="card-image" loading="lazy">
+                        <div class="card-overlay">${circuit.emoji}</div>
+                    </div>
                     <div class="card-body">
                         <h5>${circuit.name}</h5>
                         <div class="card-meta">
@@ -789,11 +884,18 @@ class UIManager {
                             <span>⭐ ${circuit.turns} turns</span>
                         </div>
                         <p class="card-description">${circuit.description}</p>
-                        <a href="#" class="card-footer-link">View Details →</a>
+                        <a href="#" class="card-footer-link" onclick="event.stopPropagation()">View Details →</a>
                     </div>
                 </div>
             </div>
         `).join('');
+
+        // Add fade-in animation
+        container.querySelectorAll('.circuit-card').forEach((card, index) => {
+            card.style.animation = `fadeInUp 0.5s ease-out ${index * 0.1}s backwards`;
+        });
+
+        this._resolveWikiImagesWithin(container);
     }
 
     _renderTelemetryCards() {
@@ -816,25 +918,36 @@ class UIManager {
             return;
         }
 
+        const placeholder = this._cardPlaceholderDataUri();
         container.innerHTML = paginated.map(telemetry => `
             <div class="col-lg-4 col-md-6">
                 <div class="telemetry-card" onclick="uiManager.showTelemetryModal(${telemetry.id})"
                      data-bs-toggle="modal" data-bs-target="#telemetryModal">
-                    <div class="card-header-img">${telemetry.emoji}</div>
+                    <div class="card-image-wrapper">
+                        <img src="${telemetry.image || placeholder}" data-wiki-title="${telemetry.wikiTitle || ''}" alt="${telemetry.name}" class="card-image" loading="lazy">
+                        <div class="card-overlay">${telemetry.emoji}</div>
+                    </div>
                     <div class="card-body">
                         <h5>${telemetry.name}</h5>
                         <div class="card-meta">
                             <span>${telemetry.category}</span>
                         </div>
                         <p class="card-description">${telemetry.description}</p>
-                        <a href="#" class="card-footer-link">Learn More →</a>
+                        <a href="#" class="card-footer-link" onclick="event.stopPropagation()">Learn More →</a>
                     </div>
                 </div>
             </div>
         `).join('');
+
+        // Add fade-in animation
+        container.querySelectorAll('.telemetry-card').forEach((card, index) => {
+            card.style.animation = `fadeInUp 0.5s ease-out ${index * 0.1}s backwards`;
+        });
+
+        this._resolveWikiImagesWithin(container);
     }
 
-    _renderPagination(containerId, callback) {
+    _renderPagination(containerId) {
         const container = document.getElementById(containerId);
         if (!container) return;
 
@@ -846,23 +959,70 @@ class UIManager {
         }
 
         let html = '';
+
+        // Previous button
         if (this.currentPage > 1) {
-            html += `<li class="page-item"><a class="page-link" href="#" onclick="event.preventDefault(); uiManager.currentPage--; uiManager._renderPagination('${containerId}', callback); callback();">Previous</a></li>`;
+            html += `<li class="page-item">
+                <a class="page-link" href="#" data-page="prev">← Previous</a>
+            </li>`;
+        } else {
+            html += `<li class="page-item disabled">
+                <span class="page-link">← Previous</span>
+            </li>`;
         }
 
+        // Page numbers
         for (let i = 1; i <= totalPages; i++) {
             if (i === this.currentPage) {
-                html += `<li class="page-item active"><span class="page-link">${i}</span></li>`;
+                html += `<li class="page-item active">
+                    <span class="page-link">${i}</span>
+                </li>`;
             } else {
-                html += `<li class="page-item"><a class="page-link" href="#" onclick="event.preventDefault(); uiManager.currentPage = ${i}; uiManager._renderPagination('${containerId}', callback); callback();">${i}</a></li>`;
+                html += `<li class="page-item">
+                    <a class="page-link" href="#" data-page="${i}">${i}</a>
+                </li>`;
             }
         }
 
+        // Next button
         if (this.currentPage < totalPages) {
-            html += `<li class="page-item"><a class="page-link" href="#" onclick="event.preventDefault(); uiManager.currentPage++; uiManager._renderPagination('${containerId}', callback); callback();">Next</a></li>`;
+            html += `<li class="page-item">
+                <a class="page-link" href="#" data-page="next">Next →</a>
+            </li>`;
+        } else {
+            html += `<li class="page-item disabled">
+                <span class="page-link">Next →</span>
+            </li>`;
         }
 
         container.innerHTML = html;
+
+        // Add event listeners to pagination links
+        container.querySelectorAll('a.page-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const page = link.dataset.page;
+
+                if (page === 'prev') {
+                    this.currentPage--;
+                } else if (page === 'next') {
+                    this.currentPage++;
+                } else {
+                    this.currentPage = parseInt(page);
+                }
+
+                // Re-render based on page type
+                if (this.pageType === 'circuits') {
+                    this._renderCircuitCards();
+                } else {
+                    this._renderTelemetryCards();
+                }
+                this._renderPagination(containerId);
+
+                // Scroll to top of cards
+                document.querySelector('.circuits-section, .telemetry-section').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
     }
 
     showCircuitModal(circuitId) {
@@ -871,36 +1031,39 @@ class UIManager {
 
         document.getElementById('modalTitle').textContent = circuit.name;
         document.getElementById('modalBody').innerHTML = `
+            <div class="modal-image-container">
+                <img src="${circuit.image}" alt="${circuit.name}" class="modal-image" onerror="this.src='https://via.placeholder.com/600x400?text=${circuit.name}'">
+            </div>
             <div class="circuit-details">
                 <p><strong>Location:</strong> ${circuit.country}</p>
                 <p><strong>Type:</strong> ${circuit.type}</p>
                 <p><strong>Founded:</strong> ${circuit.founded}</p>
                 <p><strong>Track Length:</strong> ${circuit.length} km</p>
                 <p><strong>Number of Turns:</strong> ${circuit.turns}</p>
-                <p><strong>DRS Zones:</strong> ${circuit.drs ? 'Yes' : 'No'}</p>
+                <p><strong>DRS Zones:</strong> ${circuit.drs ? '✅ Yes' : '❌ No'}</p>
                 <p><strong>Average Speed:</strong> ${circuit.avgSpeed}</p>
 
                 <h6>Characteristics</h6>
                 <ul>
-                    ${circuit.characteristics.map(c => `<li>${c}</li>`).join('')}
+                    ${circuit.characteristics.map(c => `<li>✓ ${c}</li>`).join('')}
                 </ul>
 
                 <h6>Engineering Challenges</h6>
                 <div class="specs-grid">
                     <div class="spec-item">
-                        <div class="spec-label">Suspension</div>
+                        <div class="spec-label">🔧 Suspension</div>
                         <div class="spec-value">${circuit.engineeringChallenges.suspension}</div>
                     </div>
                     <div class="spec-item">
-                        <div class="spec-label">Aerodynamics</div>
+                        <div class="spec-label">🪽 Aerodynamics</div>
                         <div class="spec-value">${circuit.engineeringChallenges.aerodynamics}</div>
                     </div>
                     <div class="spec-item">
-                        <div class="spec-label">Braking</div>
+                        <div class="spec-label">🛑 Braking</div>
                         <div class="spec-value">${circuit.engineeringChallenges.braking}</div>
                     </div>
                     <div class="spec-item">
-                        <div class="spec-label">Tires</div>
+                        <div class="spec-label">🛞 Tires</div>
                         <div class="spec-value">${circuit.engineeringChallenges.tires}</div>
                     </div>
                 </div>
@@ -908,15 +1071,15 @@ class UIManager {
                 <h6>Track Records</h6>
                 <div class="specs-grid">
                     <div class="spec-item">
-                        <div class="spec-label">Record Holder</div>
+                        <div class="spec-label">🏆 Record Holder</div>
                         <div class="spec-value">${circuit.recordHolder}</div>
                     </div>
                     <div class="spec-item">
-                        <div class="spec-label">Record Time</div>
+                        <div class="spec-label">⏱️ Record Time</div>
                         <div class="spec-value">${circuit.recordTime}</div>
                     </div>
                     <div class="spec-item">
-                        <div class="spec-label">Fastest Corner</div>
+                        <div class="spec-label">📍 Fastest Corner</div>
                         <div class="spec-value">${circuit.fastestCorner}</div>
                     </div>
                 </div>
@@ -930,11 +1093,14 @@ class UIManager {
 
         document.getElementById('telemetryModalTitle').textContent = telemetry.name;
         document.getElementById('telemetryModalBody').innerHTML = `
+            <div class="modal-image-container">
+                <img src="${telemetry.image}" alt="${telemetry.name}" class="modal-image" onerror="this.src='https://via.placeholder.com/600x400?text=${telemetry.name}'">
+            </div>
             <div class="telemetry-details">
-                <p><strong>Category:</strong> ${telemetry.category}</p>
+                <p><strong>Category:</strong> <span class="category-badge">${telemetry.category}</span></p>
                 <p>${telemetry.description}</p>
 
-                <h6>Technical Specifications</h6>
+                <h6>⚙️ Technical Specifications</h6>
                 <div class="specs-grid">
                     ${Object.entries(telemetry.technicalSpecs).map(([key, value]) => `
                         <div class="spec-item">
@@ -944,55 +1110,221 @@ class UIManager {
                     `).join('')}
                 </div>
 
-                <h6>Performance Impact</h6>
+                <h6>📈 Performance Impact</h6>
                 <p>${telemetry.performance}</p>
 
-                <h6>Primary Applications</h6>
+                <h6>🎯 Primary Applications</h6>
                 <p>${telemetry.applications.join(', ')}</p>
 
-                <h6>Engineering Concerns</h6>
+                <h6>⚠️ Engineering Concerns</h6>
                 <p>${telemetry.engineeringConcerns}</p>
             </div>
         `;
     }
 
-    async loadSchedule() {
+    async loadSeasonExplorer() {
+        const yearSelect = document.getElementById('seasonYear');
+        const loadBtn = document.getElementById('loadSeasonBtn');
         const scheduleContainer = document.getElementById('schedule-container');
-        if (!scheduleContainer) return;
+        const summaryContainer = document.getElementById('season-summary');
+
+        if (!yearSelect || !loadBtn || !scheduleContainer || !summaryContainer) return;
+
+        const currentYear = new Date().getFullYear();
+        const startYear = 1950;
+
+        yearSelect.innerHTML = '';
+        for (let y = currentYear; y >= startYear; y--) {
+            const opt = document.createElement('option');
+            opt.value = String(y);
+            opt.textContent = String(y);
+            yearSelect.appendChild(opt);
+        }
+
+        const load = async () => {
+            const year = parseInt(yearSelect.value, 10);
+            if (!Number.isFinite(year)) return;
+            await this._loadSeason(year, { scheduleContainer, summaryContainer });
+        };
+
+        loadBtn.addEventListener('click', load);
+        yearSelect.addEventListener('change', load);
+
+        // Initial load: 2026 if available, otherwise current year.
+        const preferred = 2026 <= currentYear ? 2026 : currentYear;
+        yearSelect.value = String(preferred);
+        await load();
+    }
+
+    async _loadSeason(year, { scheduleContainer, summaryContainer }) {
+        const isFileProtocol = window.location.protocol === 'file:';
+
+        summaryContainer.innerHTML = `
+            <div class="col-12">
+                ${isFileProtocol ? `
+                    <div class="error-message mb-3">
+                        ℹ️ If you opened this page as a file, some browsers block API requests. Run a local server (or deploy) for guaranteed API access.
+                    </div>
+                ` : ''}
+                <div class="schedule-card">
+                    <div class="schedule-circuit">Loading season ${year}…</div>
+                    <div class="schedule-country">Fetching calendar and champion.</div>
+                </div>
+            </div>
+        `;
+
+        scheduleContainer.innerHTML = `
+            <div class="col-12 text-center py-4">
+                <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        `;
 
         try {
-            const response = await fetch('https://ergast.com/api/f1/2024.json?limit=100');
-            const data = await response.json();
-            const races = data.MRData.RaceTable.Races.slice(0, 5);
+            const calendarUrl = `https://f1api.dev/api/${year}`;
+            const championUrl = `https://f1api.dev/api/${year}/drivers-championship?limit=1`;
 
-            scheduleContainer.innerHTML = races.map(race => {
-                const raceDate = new Date(race.date);
-                const formattedDate = raceDate.toLocaleDateString('en-US', { 
-                    year: 'numeric', 
-                    month: 'short', 
-                    day: 'numeric' 
-                });
+            const [calendarRes, championRes] = await Promise.all([
+                fetch(calendarUrl),
+                fetch(championUrl),
+            ]);
+
+            if (!calendarRes.ok) throw new Error(`Calendar request failed: ${calendarRes.status}`);
+            if (!championRes.ok) throw new Error(`Champion request failed: ${championRes.status}`);
+
+            const calendarData = await calendarRes.json();
+            const championData = await championRes.json();
+
+            const races = calendarData?.races || [];
+            const standings = championData?.drivers_championship || [];
+            const champ = standings[0];
+
+            const championName = champ?.driver ? `${champ.driver.name} ${champ.driver.surname}` : 'Unknown';
+            const championPoints = champ?.points ?? '—';
+            const championWins = champ?.wins ?? '—';
+            const championTeam = champ?.team?.teamName ?? '—';
+
+            summaryContainer.innerHTML = `
+                <div class="col-12 col-lg-6">
+                    <div class="schedule-card h-100">
+                        <div class="schedule-date">🏆 Season champion</div>
+                        <div class="schedule-circuit">${year} — ${championName}</div>
+                        <div class="schedule-country">Team: ${championTeam}</div>
+                        <div class="schedule-country" style="margin-top: 0.5rem;">Points: ${championPoints} • Wins: ${championWins}</div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="schedule-card h-100">
+                        <div class="schedule-date">🗓️ Calendar</div>
+                        <div class="schedule-circuit">${races.length ? `${races.length} races` : 'No races found'}</div>
+                        <div class="schedule-country">Data source: f1api.dev</div>
+                        <div class="schedule-country" style="margin-top: 0.5rem;">Tip: pick another year to compare track mix and season context.</div>
+                    </div>
+                </div>
+            `;
+
+            if (!races.length) {
+                scheduleContainer.innerHTML = `
+                    <div class="col-12">
+                        <div class="no-data">
+                            <div class="no-data-icon">📅</div>
+                            <p>No calendar data found for ${year}.</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            scheduleContainer.innerHTML = races.map((race, index) => {
+                const raceDateStr = race?.schedule?.race?.date || race?.date || null;
+                const raceDate = raceDateStr ? new Date(raceDateStr) : null;
+                const formattedDate = raceDate
+                    ? raceDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+                    : '—';
+
+                const circuitName = race?.circuit?.circuitName ?? '—';
+                const country = race?.circuit?.country ?? '—';
+                const locality = race?.circuit?.city ?? '';
+
+                const winner = race?.winner ? `${race.winner.name} ${race.winner.surname}` : null;
+                const winnerTeam = race?.teamWinner?.teamName ?? null;
 
                 return `
-                    <div class="col-md-6 col-lg-4">
+                    <div class="col-md-6 col-lg-4" style="animation: slideInUp 0.6s ease-out ${index * 0.04}s backwards;">
                         <div class="schedule-card">
-                            <div class="schedule-date">Round ${race.round}</div>
-                            <div class="schedule-circuit">${race.name}</div>
-                            <div class="schedule-country">${race.Circuit.Location.country}</div>
+                            <div class="schedule-date">🏁 Round ${race.round}</div>
+                            <div class="schedule-circuit">${race.raceName || race.raceName === '' ? race.raceName : (race?.raceName ?? 'Grand Prix')}</div>
+                            <div class="schedule-country">📍 ${circuitName}${locality ? ` — ${locality}` : ''}</div>
+                            <div class="schedule-country">🌍 ${country}</div>
+                            <div class="schedule-country">🏆 ${winner ? `${winner}${winnerTeam ? ` (${winnerTeam})` : ''}` : 'Winner: TBD'}</div>
                             <div class="schedule-country" style="margin-top: 0.5rem;">📅 ${formattedDate}</div>
                         </div>
                     </div>
                 `;
             }).join('');
         } catch (error) {
-            console.error('Error loading schedule:', error);
-            scheduleContainer.innerHTML = `
+            console.error('Error loading season:', error);
+            summaryContainer.innerHTML = `
                 <div class="col-12">
                     <div class="error-message">
-                        Failed to load race schedule. Please try again later.
+                        ⚠️ Couldn’t load season ${year}. Try another year or reload after deploying.
                     </div>
                 </div>
             `;
+            scheduleContainer.innerHTML = `
+                <div class="col-12">
+                    <div class="error-message">
+                        ⚠️ Failed to load season calendar data.
+                    </div>
+                </div>
+            `;
+        }
+    }
+}
+
+class WikiImageService {
+    static cache = new Map();
+    static storageKeyPrefix = 'wikiThumb:';
+
+    static async getImageUrl(title) {
+        const key = String(title).trim();
+        if (!key) return '';
+
+        if (this.cache.has(key)) return this.cache.get(key);
+
+        try {
+            const stored = localStorage.getItem(this.storageKeyPrefix + key);
+            if (stored) {
+                this.cache.set(key, stored);
+                return stored;
+            }
+        } catch {
+            // ignore storage failures
+        }
+
+        try {
+            const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(key)}`;
+            const res = await fetch(url, { headers: { 'accept': 'application/json' } });
+            if (!res.ok) return '';
+            const data = await res.json();
+            const img =
+                data?.thumbnail?.source ||
+                data?.originalimage?.source ||
+                '';
+
+            if (img) {
+                this.cache.set(key, img);
+                try {
+                    localStorage.setItem(this.storageKeyPrefix + key, img);
+                } catch {
+                    // ignore storage failures
+                }
+            }
+
+            return img;
+        } catch {
+            return '';
         }
     }
 }
@@ -1008,7 +1340,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const filename = pathname.substring(pathname.lastIndexOf('/') + 1) || 'index.html';
 
     if (filename === 'index.html' || filename === '') {
-        uiManager.loadSchedule();
+        uiManager.loadSeasonExplorer();
     } else if (filename === 'circuits.html') {
         uiManager.renderCircuits();
     } else if (filename === 'telemetry.html') {
