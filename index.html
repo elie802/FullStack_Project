@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Circuit & Telemetry Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="f1-logo">⚡ F1 Analysis</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="circuits.html">Circuits</a></li>
+                    <li class="nav-item"><a class="nav-link" href="telemetry.html">Telemetry & Aero</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="hero-title">Formula 1 Circuit & Telemetry Analysis</h1>
+            <p class="hero-subtitle">Technical Deep Dive into F1 Engineering Excellence</p>
+            <p class="hero-description">
+                Explore the world's most iconic race circuits, understand the engineering challenges they present,
+                and discover how teams optimize vehicle setup and aerodynamics for maximum performance.
+            </p>
+            <div class="cta-buttons">
+                <a href="circuits.html" class="btn btn-primary btn-lg">Explore Circuits</a>
+                <a href="telemetry.html" class="btn btn-outline-primary btn-lg">Technical Analysis</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Race Schedule Section -->
+    <section class="schedule-section py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Upcoming 2024 F1 Season</h2>
+            <div id="schedule-container" class="row">
+                <div class="col-12 text-center">
+                    <div class="spinner-border" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features -->
+    <section class="features-section py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">What You'll Learn</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <h3>🏁 Circuit Analysis</h3>
+                        <p>Detailed breakdowns of 20+ F1 circuits with characteristics and engineering challenges.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <h3>⚙️ Vehicle Setup</h3>
+                        <p>Suspension, aerodynamics, and engineering requirements for each circuit type.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <h3>📊 Telemetry Data</h3>
+                        <p>Real race data and technical specifications from actual F1 teams.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2024 F1 Circuit & Telemetry Analysis. Technical project for engineering education.</p>
+            <p class="small mt-2">Data sourced from Ergast F1 API and technical F1 documentation.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
