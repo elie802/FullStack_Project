@@ -9,6 +9,9 @@
     --text-dark: #1a1a1a;
     --text-light: #ffffff;
     --border-color: #e0e0e0;
+    --f1-black: #0b0b0f;
+    --f1-card: rgba(255, 255, 255, 0.06);
+    --f1-border: rgba(255, 255, 255, 0.12);
 }
 
 * {
@@ -97,7 +100,7 @@ p {
 }
 
 /* ===========================
-   HERO SECTION
+   HERO SECTION (Legacy)
    =========================== */
 .hero-section {
     background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
@@ -467,13 +470,225 @@ p {
 }
 
 /* ===========================
+   HOME: 3D / PARALLAX HERO
+   =========================== */
+/* Home parallax / scroll scenes */
+.home-parallax {
+    position: relative;
+    min-height: 100vh;
+    background: #07070a;
+    color: var(--text-light);
+}
+
+.parallax-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.parallax-scene {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 700ms ease;
+    background-image:
+        linear-gradient(180deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.60) 40%, rgba(0,0,0,0.78) 100%),
+        var(--scene-image);
+    background-size: cover;
+    background-position: center;
+    transform: translate3d(0, 0, 0);
+    filter: saturate(1.05) contrast(1.05);
+}
+
+.parallax-scene.is-active {
+    opacity: 1;
+}
+
+.parallax-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(1000px 600px at 20% 20%, rgba(220,0,0,0.18), transparent 55%),
+        radial-gradient(900px 520px at 80% 60%, rgba(255,255,255,0.08), transparent 55%),
+        radial-gradient(1100px 650px at 50% 90%, rgba(0,0,0,0.45), transparent 60%);
+    opacity: 1;
+}
+
+.home-hero {
+    position: relative;
+    z-index: 1;
+    min-height: 92vh;
+    display: grid;
+    align-items: center;
+    padding: 7rem 0 4rem;
+}
+
+.home-hero__title {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 900;
+    letter-spacing: -0.8px;
+    margin-bottom: 1rem;
+}
+
+.home-hero__subtitle {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.78);
+    line-height: 1.9;
+    max-width: 60ch;
+    margin-bottom: 2rem;
+}
+
+.home-hero__cta {
+    display: flex;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+}
+
+.home-scene {
+    position: relative;
+    z-index: 1;
+    min-height: 95vh;
+    display: grid;
+    align-items: center;
+    padding: 3.5rem 0;
+}
+
+.home-panel {
+    max-width: 72ch;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 16px;
+    padding: 1.35rem 1.35rem 1.25rem;
+    backdrop-filter: blur(10px);
+}
+
+.home-panel__title {
+    margin-bottom: 0.6rem;
+}
+
+.home-panel__text {
+    margin: 0;
+    color: rgba(255,255,255,0.78);
+    line-height: 1.85;
+}
+
+/* ===========================
+   HOME: HISTORY TIMELINE
+   =========================== */
+.home-history {
+    background: radial-gradient(900px 450px at 15% 20%, rgba(220,0,0,0.06), transparent 55%),
+                linear-gradient(180deg, #ffffff 0%, #fbfbfb 100%);
+}
+
+.history-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.history-item {
+    position: relative;
+}
+
+.history-year {
+    font-weight: 900;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.05rem;
+}
+
+.history-card {
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    padding: 1rem 1rem 1.05rem;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.history-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(220, 0, 0, 0.15);
+}
+
+.history-title {
+    font-weight: 900;
+    letter-spacing: -0.2px;
+    margin-bottom: 0.35rem;
+}
+
+.history-text {
+    color: #666;
+    line-height: 1.7;
+}
+
+/* ===========================
+   HOME: MODULE CARDS
+   =========================== */
+.home-module-card {
+    border-radius: 18px;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.08);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.08);
+    padding: 1.25rem 1.25rem 1.15rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transform-style: preserve-3d;
+}
+
+.home-module-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(220, 0, 0, 0.15);
+}
+
+.home-module-card__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 1.6rem;
+    background: rgba(220,0,0,0.08);
+    color: var(--primary-color);
+    border: 1px solid rgba(220,0,0,0.18);
+    margin-bottom: 0.75rem;
+}
+
+.home-module-card__title {
+    font-weight: 900;
+    font-size: 1.25rem;
+    margin-bottom: 0.35rem;
+    letter-spacing: -0.2px;
+}
+
+.home-module-card__text {
+    color: #666;
+    line-height: 1.75;
+}
+
+/* ===========================
+   SCROLL REVEAL ANIMATION
+   =========================== */
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===========================
    BUTTONS
    =========================== */
 .btn {
     border-radius: 8px;
     font-weight: 700;
     transition: all 0.3s ease;
-    border: none;
+    border: 1px solid transparent; /* keep Bootstrap outline buttons working */
 }
 
 .btn-primary {
@@ -490,6 +705,19 @@ p {
 
 .btn-secondary:hover {
     background: #0052a3;
+}
+
+/* Ensure outline buttons have a visible border everywhere (not only in hero). */
+.btn-outline-primary {
+    border-color: var(--primary-color) !important;
+    color: var(--primary-color) !important;
+    background: transparent !important;
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: var(--text-light) !important;
 }
 
 /* ===========================
@@ -557,7 +785,9 @@ p {
 
 .circuit-card,
 .telemetry-card,
-.feature-card {
+.feature-card,
+.history-card,
+.home-module-card {
     animation: fadeIn 0.6s ease-out;
 }
 
@@ -600,6 +830,23 @@ p {
     .navbar-nav {
         text-align: center;
     }
+    .home-hero {
+        padding: 5.5rem 0 3.5rem;
+        text-align: center;
+    }
+
+    .home-hero__subtitle {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .home-hero__cta {
+        justify-content: center;
+    }
+
+    .history-timeline {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 480px) {
@@ -627,4 +874,399 @@ p {
         padding: 0.2rem 0.5rem;
         font-size: 0.85rem;
     }
+}
+/* ===========================
+   CARD IMAGE STYLING
+   =========================== */
+.card-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.circuit-card:hover .card-image,
+.telemetry-card:hover .card-image {
+    transform: scale(1.1) rotate(1deg);
+}
+
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.circuit-card:hover .card-overlay,
+.telemetry-card:hover .card-overlay {
+    opacity: 1;
+}
+
+/* ===========================
+   MODAL IMAGE STYLING
+   =========================== */
+.modal-image-container {
+    margin: -2rem -2rem 1.5rem -2rem;
+    width: calc(100% + 4rem);
+    height: 300px;
+    overflow: hidden;
+    border-radius: 8px 8px 0 0;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+}
+
+.modal-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ===========================
+   ANIMATIONS
+   =========================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* ===========================
+   PAGE TRANSITIONS
+   =========================== */
+body {
+    animation: fadeIn 0.6s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ===========================
+   CARD IMPROVEMENTS
+   =========================== */
+.circuit-card,
+.telemetry-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.circuit-card::before,
+.telemetry-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.circuit-card:hover::before,
+.telemetry-card:hover::before {
+    left: 100%;
+}
+
+/* ===========================
+   CATEGORY BADGE
+   =========================== */
+.category-badge {
+    display: inline-block;
+    background: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* ===========================
+   ENHANCED PAGINATION
+   =========================== */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.page-item {
+    animation: fadeInUp 0.4s ease-out;
+}
+
+.page-link {
+    padding: 0.5rem 1rem;
+    min-width: 45px;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform: scale(1);
+}
+
+.page-link:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(220, 0, 0, 0.3);
+}
+
+.page-item.active .page-link {
+    animation: pulse 0.6s ease-in-out;
+}
+
+.page-item.disabled {
+    opacity: 0.5;
+}
+
+.page-item.disabled .page-link {
+    cursor: not-allowed;
+    color: #999;
+}
+
+/* ===========================
+   ENHANCED MODALS
+   =========================== */
+.modal.fade .modal-dialog {
+    animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-body {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.spec-item {
+    animation: fadeInUp 0.4s ease-out;
+}
+
+/* ===========================
+   ENHANCED SCHEDULE CARDS
+   =========================== */
+.schedule-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.schedule-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(220, 0, 0, 0.1), transparent);
+    transition: right 0.6s ease;
+}
+
+.schedule-card:hover::after {
+    right: 100%;
+}
+
+/* ===========================
+   ENHANCED BUTTONS
+   =========================== */
+.btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: left 0.4s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+/* ===========================
+   FEATURE CARDS ANIMATION
+   =========================== */
+.feature-card {
+    animation: fadeInUp 0.6s ease-out;
+    position: relative;
+}
+
+.feature-card h3 {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* ===========================
+   INPUT FOCUS EFFECTS
+   =========================== */
+.form-control,
+.form-select {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+}
+
+.form-control::placeholder {
+    color: #999;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+}
+
+/* ===========================
+   ENHANCED HERO SECTION
+   =========================== */
+.hero-title {
+    animation: slideInDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-subtitle {
+    animation: fadeInUp 0.8s ease-out 0.2s backwards;
+}
+
+.hero-description {
+    animation: fadeInUp 0.8s ease-out 0.4s backwards;
+}
+
+.cta-buttons {
+    animation: fadeInUp 0.8s ease-out 0.6s backwards;
+}
+
+/* ===========================
+   RESPONSIVE ANIMATIONS
+   =========================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===========================
+   LOADING ANIMATION
+   =========================== */
+.spinner-border {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===========================
+   ENHANCED CARD SHADOWS
+   =========================== */
+.circuit-card,
+.telemetry-card,
+.feature-card,
+.schedule-card {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.circuit-card:hover,
+.telemetry-card:hover {
+    box-shadow: 0 15px 40px rgba(220, 0, 0, 0.2);
+}
+
+.feature-card:hover {
+    box-shadow: 0 15px 40px rgba(0, 102, 204, 0.15);
+}
+
+.schedule-card:hover {
+    box-shadow: 0 10px 30px rgba(220, 0, 0, 0.15);
 }

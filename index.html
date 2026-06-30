@@ -28,22 +28,103 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero-section">
-        <div class="container text-center">
-            <h1 class="hero-title">Formula 1 Circuit & Telemetry Analysis</h1>
-            <p class="hero-subtitle">Technical Deep Dive into F1 Engineering Excellence</p>
-            <p class="hero-description">
-                Explore the world's most iconic race circuits, understand the engineering challenges they present,
-                and discover how teams optimize vehicle setup and aerodynamics for maximum performance.
-            </p>
-            <div class="cta-buttons">
-                <a href="circuits.html" class="btn btn-primary btn-lg">Explore Circuits</a>
-                <a href="telemetry.html" class="btn btn-outline-primary btn-lg">Technical Analysis</a>
-                <a href="calendar.html" class="btn btn-secondary btn-lg">Calendar & Champions</a>
-            </div>
+    <!-- Home: scroll-transition backgrounds -->
+    <div class="home-parallax" id="homeParallax">
+        <div class="parallax-stage" aria-hidden="true">
+            <div class="parallax-scene is-active" data-scene="0"
+                 style="--scene-image: url('https://upload.wikimedia.org/wikipedia/commons/1/1e/Mercedes_F1_W06_Hybrid_Lewis_Hamilton_%2897952575%29.jpg');"></div>
+            <div class="parallax-scene" data-scene="1"
+                 style="--scene-image: url('https://upload.wikimedia.org/wikipedia/commons/8/8e/Fale_F1_Monza_2004_73.jpg');"></div>
+            <div class="parallax-scene" data-scene="2"
+                 style="--scene-image: url('https://upload.wikimedia.org/wikipedia/commons/7/7a/F1_Drivers%27_World_Championship_trophy_%28cropped%29.jpg');"></div>
+            <div class="parallax-vignette"></div>
         </div>
-    </section>
+
+        <header class="home-hero">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-9">
+                        <h1 class="home-hero__title" data-reveal>Formula 1 Circuit & Telemetry Analysis</h1>
+                        <p class="home-hero__subtitle" data-reveal>
+                            Circuits shape the car. Telemetry shapes the setup. This project connects track characteristics to the engineering decisions behind lap time.
+                        </p>
+                        <div class="home-hero__cta" data-reveal>
+                            <a href="circuits.html" class="btn btn-primary btn-lg">Explore Circuits</a>
+                            <a href="telemetry.html" class="btn btn-primary btn-lg">Technical Analysis</a>
+                            <a href="calendar.html" class="btn btn-primary btn-lg">Calendar & Champions</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="home-scene home-scene--a" data-scene-index="0">
+            <div class="container">
+                <div class="home-panel" data-reveal>
+                    <h2 class="home-panel__title">From track map to setup sheet</h2>
+                    <p class="home-panel__text">
+                        Each circuit demands a different compromise: downforce vs drag, brake cooling vs aero efficiency, and traction vs stability.
+                        Here you’ll see how a circuit’s layout pushes teams toward specific design and setup choices.
+                    </p>
+                    <p class="home-panel__text mt-3">
+                        Street tracks reward mechanical grip and confidence over kerbs. Power circuits punish drag. High-speed sequences demand a stable aero platform.
+                        You’ll find circuit dossiers that translate track features into engineering priorities: wing level, ride height, suspension stiffness, brake management,
+                        and tire energy control.
+                    </p>
+                    <div class="mt-3 d-flex flex-wrap gap-2">
+                        <span class="hud-pill"><span class="hud-dot"></span> Downforce vs drag</span>
+                        <span class="hud-pill">Brake cooling</span>
+                        <span class="hud-pill">Kerb compliance</span>
+                        <span class="hud-pill">Tire energy</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="home-scene home-scene--b" data-scene-index="1">
+            <div class="container">
+                <div class="home-panel" data-reveal>
+                    <h2 class="home-panel__title">Telemetry is the truth</h2>
+                    <p class="home-panel__text">
+                        Speed traces, brake pressure, steering angle, ERS deployment, and tire temperatures explain why a lap was fast and how to repeat it.
+                        The Telemetry & Aero section breaks down the systems teams tune every weekend.
+                    </p>
+                    <p class="home-panel__text mt-3">
+                        In modern F1, performance is rarely “one big thing”. It’s dozens of small gains: earlier throttle pickup, less mid-corner understeer, reduced tire slip,
+                        cleaner ERS deployment, and stable braking. Telemetry turns driver feedback into measurable signals and those signals guide setup direction.
+                    </p>
+                    <div class="mt-3 d-flex flex-wrap gap-2">
+                        <span class="hud-pill"><span class="hud-dot"></span> Throttle / brake</span>
+                        <span class="hud-pill">Steering</span>
+                        <span class="hud-pill">ERS</span>
+                        <span class="hud-pill">Tire temps</span>
+                        <span class="hud-pill">Aero balance</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="home-scene home-scene--c" data-scene-index="2">
+            <div class="container">
+                <div class="home-panel" data-reveal>
+                    <h2 class="home-panel__title">History in data: 1950 → present</h2>
+                    <p class="home-panel__text">
+                        The Calendar & Champions tab lets you browse every season, view drivers and constructors champions, and inspect winners across rounds.
+                    </p>
+                    <p class="home-panel__text mt-3">
+                        Use it like a quick research tool: compare eras, track how calendars evolved, and see how dominant seasons were built.
+                        For completed races, winners are filled automatically; for future rounds, you’ll see “TBD” until results exist.
+                    </p>
+                    <div class="mt-3 d-flex flex-wrap gap-2">
+                        <span class="hud-pill"><span class="hud-dot"></span> Drivers champion</span>
+                        <span class="hud-pill">Constructors champion</span>
+                        <span class="hud-pill">Round winners</span>
+                        <span class="hud-pill">Full calendar</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
 
     <!-- Key Features -->
     <section class="features-section py-5 bg-light">
@@ -72,40 +153,82 @@
         </div>
     </section>
 
-    <!-- Explore Sections -->
-    <section class="py-5">
+    <!-- F1 History (real milestones) -->
+    <section class="home-history py-5 bg-light">
         <div class="container">
-            <h2 class="text-center mb-4">Explore the project</h2>
-            <p class="text-center text-muted mb-5">Pick a module to start: circuits, vehicle systems, or the historical season explorer.</p>
+            <h2 class="text-center mb-4" data-reveal>Why circuits shape the car</h2>
+            <p class="text-center text-muted mb-5" data-reveal>
+                Formula 1 is a moving engineering target. The same car must survive street bumps, high-speed aero loads,
+                and tire heat cycles and telemetry is how teams turn the chaos into repeatable performance.
+            </p>
+
+            <div class="history-timeline">
+                <div class="history-item" data-reveal>
+                    <div class="history-year">1950</div>
+                    <div class="history-card">
+                        <div class="history-title">World Championship begins</div>
+                        <div class="history-text">A sport built on speed becomes a global engineering competition.</div>
+                    </div>
+                </div>
+                <div class="history-item" data-reveal>
+                    <div class="history-year">1978–1983</div>
+                    <div class="history-card">
+                        <div class="history-title">Ground-effect era</div>
+                        <div class="history-text">Underfloor aerodynamics changes how ride height, stiffness, and kerb behavior are engineered.</div>
+                    </div>
+                </div>
+                <div class="history-item" data-reveal>
+                    <div class="history-year">2014</div>
+                    <div class="history-card">
+                        <div class="history-title">Hybrid power units</div>
+                        <div class="history-text">Energy recovery and efficiency turn telemetry into a strategic weapon.</div>
+                    </div>
+                </div>
+                <div class="history-item" data-reveal>
+                    <div class="history-year">2022 →</div>
+                    <div class="history-card">
+                        <div class="history-title">Modern ground-effect regs</div>
+                        <div class="history-text">Porpoising control, platform stability, and tire life dominate setup trade-offs.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Explore Sections -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-4" data-reveal>Explore the project</h2>
+            <p class="text-center text-muted mb-5" data-reveal>Pick a module to start: circuits, vehicle systems, or the historical season explorer.</p>
 
             <div class="row g-4">
                 <div class="col-md-4 d-flex">
-                    <div class="schedule-card w-100">
-                        <div class="schedule-date">🏁 Circuits</div>
-                        <div class="schedule-circuit">Track-by-track engineering</div>
-                        <div class="schedule-country">Street vs permanent layouts, downforce requirements, and setup priorities.</div>
+                    <div class="home-module-card w-100" data-tilt data-reveal>
+                        <div class="home-module-card__icon">🏁</div>
+                        <div class="home-module-card__title">Circuits</div>
+                        <div class="home-module-card__text">Street vs permanent layouts, downforce targets, braking events, and tire strategy hints.</div>
                         <div class="mt-3">
                             <a class="btn btn-primary w-100" href="circuits.html">Open Circuits</a>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 d-flex">
-                    <div class="schedule-card w-100">
-                        <div class="schedule-date">⚙️ Telemetry & Aero</div>
-                        <div class="schedule-circuit">Vehicle systems explained</div>
-                        <div class="schedule-country">Aerodynamics, suspension, power unit, brakes, and tire performance trade-offs.</div>
+                    <div class="home-module-card w-100" data-tilt data-reveal>
+                        <div class="home-module-card__icon">⚙️</div>
+                        <div class="home-module-card__title">Telemetry & Aero</div>
+                        <div class="home-module-card__text">Aero surfaces, suspension geometry, ERS, brakes, and how engineers read the data.</div>
                         <div class="mt-3">
-                            <a class="btn btn-outline-primary w-100" href="telemetry.html">Open Telemetry</a>
+                            <a class="btn btn-primary w-100" href="telemetry.html">Open Telemetry</a>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 d-flex">
-                    <div class="schedule-card w-100">
-                        <div class="schedule-date">🗓️ Calendar & Champions</div>
-                        <div class="schedule-circuit">1950 → present</div>
-                        <div class="schedule-country">Browse any season, view drivers + constructors champions, and inspect every round with winners.</div>
+                    <div class="home-module-card w-100" data-tilt data-reveal>
+                        <div class="home-module-card__icon">🗓️</div>
+                        <div class="home-module-card__title">Calendar & Champions</div>
+                        <div class="home-module-card__text">Browse any season (1950 → present), see champions, and review winners per round.</div>
                         <div class="mt-3">
-                            <a class="btn btn-secondary w-100" href="calendar.html">Open Calendar</a>
+                            <a class="btn btn-primary w-100" href="calendar.html">Open Calendar</a>
                         </div>
                     </div>
                 </div>

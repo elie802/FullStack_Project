@@ -1412,6 +1412,130 @@ class WikiImageService {
     }
 }
 
+class HomePageEffects {
+    constructor() {
+        this._reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this._io = null;
+        this._sceneSections = Array.from(document.querySelectorAll('[data-scene-index]'));
+        this._scenes = Array.from(document.querySelectorAll('.parallax-scene[data-scene]'));
+        this._raf = 0;
+        this._stage = document.querySelector('.parallax-stage');
+    }
+
+    init() {
+        this._setupReveal();
+        if (this._reduceMotion) document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-visible'));
+        if (this._reduceMotion) {
+            this._setupSceneTransitions();
+        } else {
+            this._setupSmoothSceneTransitions();
+        }
+    }
+
+    _setupReveal() {
+        const targets = Array.from(document.querySelectorAll('[data-reveal]'));
+        if (targets.length === 0) return;
+
+        this._io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) e.target.classList.add('is-visible');
+            });
+        }, { threshold: 0.12 });
+
+        targets.forEach(t => this._io.observe(t));
+    }
+
+    _setupSceneTransitions() {
+        if (this._sceneSections.length === 0 || this._scenes.length === 0) return;
+
+        const setActive = (idx) => {
+            this._scenes.forEach((s) => s.classList.remove('is-active'));
+            const active = this._scenes.find(s => parseInt(s.getAttribute('data-scene'), 10) === idx);
+            if (active) active.classList.add('is-active');
+        };
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (!e.isIntersecting) return;
+                const idx = parseInt(e.target.getAttribute('data-scene-index') || '0', 10);
+                if (Number.isFinite(idx)) setActive(idx);
+            });
+        }, { threshold: 0.55 });
+
+        this._sceneSections.forEach(sec => io.observe(sec));
+        setActive(0);
+    }
+
+    _setupSmoothSceneTransitions() {
+        if (this._sceneSections.length === 0 || this._scenes.length === 0) return;
+
+        // Crossfade scenes based on scroll position between section centers.
+        const getCenters = () => this._sceneSections.map((sec) => {
+            const rect = sec.getBoundingClientRect();
+            const top = rect.top + window.scrollY;
+            return top + rect.height * 0.5;
+        });
+
+        let centers = getCenters();
+        window.addEventListener('resize', () => { centers = getCenters(); }, { passive: true });
+
+        const setOpacities = (scrollY) => {
+            const viewportCenter = scrollY + (window.innerHeight * 0.5);
+            // Find nearest section center index.
+            let idx = 0;
+            let best = Infinity;
+            centers.forEach((c, i) => {
+                const d = Math.abs(c - viewportCenter);
+                if (d < best) { best = d; idx = i; }
+            });
+
+            const prev = Math.max(0, idx - 1);
+            const next = Math.min(centers.length - 1, idx + 1);
+
+            // Compute blend between idx and next based on where viewport center sits.
+            let a = idx;
+            let b = idx;
+            let t = 0;
+
+            if (viewportCenter >= centers[idx] && idx !== next) {
+                a = idx; b = next;
+                const span = Math.max(1, centers[next] - centers[idx]);
+                t = Math.min(1, Math.max(0, (viewportCenter - centers[idx]) / span));
+            } else if (viewportCenter < centers[idx] && idx !== prev) {
+                a = prev; b = idx;
+                const span = Math.max(1, centers[idx] - centers[prev]);
+                t = Math.min(1, Math.max(0, (viewportCenter - centers[prev]) / span));
+            }
+
+            // Apply opacities.
+            this._scenes.forEach((scene) => {
+                const sIdx = parseInt(scene.getAttribute('data-scene') || '0', 10);
+                if (sIdx === a) scene.style.opacity = String(1 - t);
+                else if (sIdx === b) scene.style.opacity = String(t);
+                else scene.style.opacity = '0';
+                scene.classList.remove('is-active'); // use opacity only
+            });
+
+            // Subtle parallax motion on background stage.
+            if (this._stage) {
+                const y = Math.min(120, scrollY * 0.08);
+                this._stage.style.transform = `translate3d(0, ${y}px, 0)`;
+            }
+        };
+
+        const onScroll = () => {
+            if (this._raf) return;
+            this._raf = requestAnimationFrame(() => {
+                this._raf = 0;
+                setOpacities(window.scrollY || 0);
+            });
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        setOpacities(window.scrollY || 0);
+    }
+}
+
 // ===========================
 // PAGE INITIALIZATION
 // ===========================
@@ -1422,7 +1546,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const pathname = window.location.pathname;
     const filename = pathname.substring(pathname.lastIndexOf('/') + 1) || 'index.html';
 
-    if (filename === 'calendar.html') {
+    if (filename === 'index.html' || filename === '') {
+        const home = new HomePageEffects();
+        home.init();
+    } else if (filename === 'calendar.html') {
         uiManager.loadSeasonExplorer();
     } else if (filename === 'circuits.html') {
         uiManager.renderCircuits();
