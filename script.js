@@ -1,459 +1,7 @@
 // ===========================
-// F1 DATA DEFINITIONS WITH IMAGES
+// F1 DATA DEFINITIONS
+// CIRCUITS_DATA is loaded from circuits-data.js on the Circuits page
 // ===========================
-
-const CIRCUITS_DATA = [
-    {
-        id: 1,
-        name: 'Monaco Grand Prix',
-        country: 'Monaco',
-        type: 'Street',
-        founded: 1929,
-        length: 3.337,
-        turns: 19,
-        emoji: '🏎️',
-        image: '',
-        wikiTitle: 'Circuit de Monaco',
-        description: 'The most prestigious and iconic F1 circuit, featuring narrow street-level racing.',
-        characteristics: [
-            'Tight corners requiring precision',
-            'No run-off areas',
-            'Street-level racing',
-            'Historically challenging for overtaking'
-        ],
-        engineeringChallenges: {
-            suspension: 'Stiff suspension required for street circuit impacts and bumps',
-            aerodynamics: 'Reduced downforce setup; moderate wing angles to prioritize straightline speed',
-            braking: 'High brake wear; frequent heavy braking events',
-            tires: 'Street-compound sensitive; risk of overheating'
-        },
-        recordHolder: 'Lewis Hamilton',
-        recordTime: '1:12.909',
-        fastestCorner: 'Casino Square',
-        avgSpeed: 'Lowest on calendar (~161 km/h)',
-        drs: false
-    },
-    {
-        id: 2,
-        name: 'Monza - Autodromo di Monza',
-        country: 'Italy',
-        type: 'Permanent',
-        founded: 1910,
-        length: 5.793,
-        turns: 11,
-        emoji: '⚡',
-        image: '',
-        wikiTitle: 'Autodromo Nazionale Monza',
-        description: 'The fastest circuit on the calendar, demanding high-speed aero and powerful engines.',
-        characteristics: [
-            'Highest average speeds on calendar',
-            'Minimal downforce requirements',
-            'Long straights with DRS zones',
-            'High-speed corners requiring precision'
-        ],
-        engineeringChallenges: {
-            suspension: 'Soft suspension for aerodynamic efficiency; smooth flow preferred',
-            aerodynamics: 'Minimal downforce configuration; maximum speed mode setup',
-            braking: 'Extreme braking distances; hybrid system crucial',
-            tires: 'Soft compounds to maximize grip on slippery asphalt'
-        },
-        recordHolder: 'Rubens Barrichello',
-        recordTime: '1:21.046',
-        fastestCorner: 'Parabolica',
-        avgSpeed: 'Highest on calendar (~240 km/h)',
-        drs: true
-    },
-    {
-        id: 3,
-        name: 'Circuit de Spa-Francorchamps',
-        country: 'Belgium',
-        type: 'Permanent',
-        founded: 1925,
-        length: 7.004,
-        turns: 19,
-        emoji: '🌧️',
-        image: '',
-        wikiTitle: 'Circuit de Spa-Francorchamps',
-        description: 'A high-speed road course famous for weather variability and demand for aerodynamic balance.',
-        characteristics: [
-            'Long straights and high-speed corners',
-            'Elevation changes throughout track',
-            'Unpredictable weather conditions',
-            'Mix of high-speed and technical sections'
-        ],
-        engineeringChallenges: {
-            suspension: 'Medium-stiff setup; complex damping adjustment for varied corners',
-            aerodynamics: 'Medium-high downforce; balance between speed and grip',
-            braking: 'Moderate braking demands; powerful cooling systems needed',
-            tires: 'Intermediate strategies; wet tires frequently needed'
-        },
-        recordHolder: 'Lewis Hamilton',
-        recordTime: '1:46.286',
-        fastestCorner: 'Eau Rouge/Raidillon',
-        avgSpeed: 'High (~225 km/h average)',
-        drs: true
-    },
-    {
-        id: 4,
-        name: 'Silverstone Circuit',
-        country: 'United Kingdom',
-        type: 'Permanent',
-        founded: 1948,
-        length: 5.891,
-        turns: 18,
-        emoji: '🏁',
-        image: '',
-        wikiTitle: 'Silverstone Circuit',
-        description: 'Home of British motorsport; fast road course with flowing corners and variable weather.',
-        characteristics: [
-            'Fast, flowing layout',
-            'High-speed corners',
-            'Variable weather exposure',
-            'Long main straight'
-        ],
-        engineeringChallenges: {
-            suspension: 'Medium downforce setup; balance for high-speed corners',
-            aerodynamics: 'Medium-high downforce configuration',
-            braking: 'Significant braking zones; hybrid efficiency important',
-            tires: 'Soft compounds; tire management critical'
-        },
-        recordHolder: 'Lewis Hamilton',
-        recordTime: '1:27.369',
-        fastestCorner: '130R',
-        avgSpeed: '~225 km/h',
-        drs: true
-    },
-    {
-        id: 5,
-        name: 'Circuit Gilles Villeneuve',
-        country: 'Canada',
-        type: 'Street',
-        founded: 1978,
-        length: 4.361,
-        turns: 13,
-        emoji: '🍁',
-        image: '',
-        wikiTitle: 'Circuit Gilles Villeneuve',
-        description: 'A hybrid street circuit combining permanent infrastructure with street elements.',
-        characteristics: [
-            'Mix of street and permanent circuit',
-            'Wall-lined sections',
-            'Demanding corner entries',
-            'Moderate braking zones'
-        ],
-        engineeringChallenges: {
-            suspension: 'Stiff setup for street impacts; medium downforce',
-            aerodynamics: 'Medium downforce; balance between acceleration and grip',
-            braking: 'Frequent, heavy braking events',
-            tires: 'Street-grade compounds; overheating risk'
-        },
-        recordHolder: 'Sebastian Vettel',
-        recordTime: '1:02.939',
-        fastestCorner: 'Turn 1 (L\'Épingle)',
-        avgSpeed: '~185 km/h',
-        drs: true
-    },
-    {
-        id: 6,
-        name: 'Suzuka International Racing Course',
-        country: 'Japan',
-        type: 'Permanent',
-        founded: 1962,
-        length: 5.807,
-        turns: 18,
-        emoji: '🗾',
-        image: '',
-        wikiTitle: 'Suzuka Circuit',
-        description: 'One of the greatest circuits; figure-eight layout demands precise car control and balance.',
-        characteristics: [
-            'Figure-eight layout',
-            'High-speed corners throughout',
-            'Challenging weather',
-            'Iconic turn 1 (130R equivalent)'
-        ],
-        engineeringChallenges: {
-            suspension: 'High downforce setup; complex corner entries and exits',
-            aerodynamics: 'High downforce configuration for mid-corner speed',
-            braking: 'Complex brake patterns; demanding pedal modulation',
-            tires: 'Medium-hard compounds; tire warmup critical'
-        },
-        recordHolder: 'Sebastian Vettel',
-        recordTime: '1:30.983',
-        fastestCorner: '130R',
-        avgSpeed: '~215 km/h',
-        drs: true
-    },
-    {
-        id: 7,
-        name: 'Melbourne Grand Prix Circuit',
-        country: 'Australia',
-        type: 'Street',
-        founded: 1996,
-        length: 5.303,
-        turns: 16,
-        emoji: '🦘',
-        image: '',
-        wikiTitle: 'Albert Park Circuit',
-        description: 'Street circuit used only for F1; variable conditions and sandy surface.',
-        characteristics: [
-            'Park-based street circuit',
-            'Sandy surface conditions',
-            'Variable grip levels',
-            'Frequent safety car zones'
-        ],
-        engineeringChallenges: {
-            suspension: 'Stiff suspension for street impacts and surface variability',
-            aerodynamics: 'Reduced downforce; medium-low wing angles',
-            braking: 'Heavy braking zones; inconsistent track surface',
-            tires: 'Low-grip compounds; tire warm-up management crucial'
-        },
-        recordHolder: 'Charles Leclerc',
-        recordTime: '1:24.125',
-        fastestCorner: 'Turn 9-10 chicane',
-        avgSpeed: '~175 km/h',
-        drs: true
-    },
-    {
-        id: 8,
-        name: 'Circuit of the Americas',
-        country: 'United States',
-        type: 'Permanent',
-        founded: 2012,
-        length: 5.515,
-        turns: 20,
-        emoji: '🇺🇸',
-        image: '',
-        wikiTitle: 'Circuit of the Americas',
-        description: 'Modern F1 facility with elevation changes and combination corners.',
-        characteristics: [
-            'Modern facility with elevation changes',
-            'Turn 1 inspired by Suzuka\'s 130R',
-            'Technical layout throughout',
-            'High-speed corners'
-        ],
-        engineeringChallenges: {
-            suspension: 'Medium-high downforce setup; elevation-aware tuning',
-            aerodynamics: 'Medium-high downforce; aero stability crucial',
-            braking: 'Varied braking demands throughout track',
-            tires: 'Soft to medium compounds'
-        },
-        recordHolder: 'Max Verstappen',
-        recordTime: '1:36.169',
-        fastestCorner: 'Turn 1',
-        avgSpeed: '~190 km/h',
-        drs: true
-    },
-    {
-        id: 9,
-        name: 'Autódromo Hermanos Rodríguez',
-        country: 'Mexico',
-        type: 'Permanent',
-        founded: 1962,
-        length: 4.304,
-        turns: 17,
-        emoji: '🇲🇽',
-        image: '',
-        wikiTitle: 'Autódromo Hermanos Rodríguez',
-        description: 'High-altitude circuit in Mexico City; unique aerodynamic challenges.',
-        characteristics: [
-            'High altitude (2,250m)',
-            'Thin air reduces downforce',
-            'High-speed corners',
-            'Unique atmospheric conditions'
-        ],
-        engineeringChallenges: {
-            suspension: 'Medium downforce setup adapted for thin air',
-            aerodynamics: 'Lower downforce values due to air density; power gains compensated',
-            braking: 'Long braking zones; altitude affects cooling',
-            tires: 'Medium-soft compounds; altitude affects grip'
-        },
-        recordHolder: 'Lewis Hamilton',
-        recordTime: '1:17.774',
-        fastestCorner: 'Turn 1',
-        avgSpeed: '~190 km/h',
-        drs: true
-    },
-    {
-        id: 10,
-        name: 'Hungaroring',
-        country: 'Hungary',
-        type: 'Permanent',
-        founded: 1986,
-        length: 4.381,
-        turns: 14,
-        emoji: '🇭🇺',
-        image: '',
-        wikiTitle: 'Hungaroring',
-        description: 'Tight, technical circuit with minimal overtaking; demanding tire management.',
-        characteristics: [
-            'Tight corners with minimal straightaways',
-            'Low average speeds',
-            'Minimal DRS opportunities',
-            'Demanding tire strategy'
-        ],
-        engineeringChallenges: {
-            suspension: 'High downforce setup; tight corner navigation',
-            aerodynamics: 'High downforce configuration; medium-high wing angles',
-            braking: 'Frequent, light-to-moderate braking events',
-            tires: 'Soft to ultra-soft compounds; overheating risk'
-        },
-        recordHolder: 'Lewis Hamilton',
-        recordTime: '1:16.627',
-        fastestCorner: 'Turn 4-5',
-        avgSpeed: '~165 km/h',
-        drs: false
-    },
-    {
-        id: 11,
-        name: 'Singapore Grand Prix',
-        country: 'Singapore',
-        type: 'Street',
-        founded: 2008,
-        length: 5.065,
-        turns: 23,
-        emoji: '🌃',
-        image: '',
-        wikiTitle: 'Marina Bay Street Circuit',
-        description: 'Night race on tight street circuit; physically and mentally demanding.',
-        characteristics: [
-            'Night-time street racing',
-            'Tight, technical corners',
-            'Maximum corners on calendar',
-            'Long, physically demanding race'
-        ],
-        engineeringChallenges: {
-            suspension: 'High downforce street setup; vibration management',
-            aerodynamics: 'High downforce configuration; cooling challenges under lights',
-            braking: 'Constant, heavy braking; brake management critical',
-            tires: 'Soft compounds; thermal management under night lights'
-        },
-        recordHolder: 'Sebastian Vettel',
-        recordTime: '1:42.236',
-        fastestCorner: 'Turn 7',
-        avgSpeed: '~155 km/h',
-        drs: false
-    },
-    {
-        id: 12,
-        name: 'Abu Dhabi Grand Prix',
-        country: 'United Arab Emirates',
-        type: 'Permanent',
-        founded: 2009,
-        length: 5.554,
-        turns: 21,
-        emoji: '🏜️',
-        image: '',
-        wikiTitle: 'Yas Marina Circuit',
-        description: 'Modern desert circuit; variable conditions and long straights.',
-        characteristics: [
-            'Modern facility in desert',
-            'Long straights with DRS zones',
-            'Mix of high-speed and technical sections',
-            'Changeable light and wind conditions'
-        ],
-        engineeringChallenges: {
-            suspension: 'Medium downforce setup; wind adaptation',
-            aerodynamics: 'Medium downforce; wind sensitivity management',
-            braking: 'Significant braking zones; hybrid recovery crucial',
-            tires: 'Medium-soft compounds; temperature management'
-        },
-        recordHolder: 'Lewis Hamilton',
-        recordTime: '1:26.103',
-        fastestCorner: 'Turn 5',
-        avgSpeed: '~200 km/h',
-        drs: true
-    },
-    {
-        id: 13,
-        name: 'Nürburgring (GP-Strecke)',
-        country: 'Germany',
-        type: 'Permanent',
-        founded: 2001,
-        length: 4.574,
-        turns: 17,
-        emoji: '🏛️',
-        image: '',
-        wikiTitle: 'Nürburgring',
-        description: 'Technical test track featuring a modern design for development and testing.',
-        characteristics: [
-            'Modern track layout',
-            'Good balance of technical sections',
-            'Variable elevation changes',
-            'Multiple corner types'
-        ],
-        engineeringChallenges: {
-            suspension: 'Versatile setup; good for testing various configurations',
-            aerodynamics: 'Medium downforce; development focus on aero',
-            braking: 'Moderate braking demands; test-friendly sections',
-            tires: 'Various compounds; ideal for tire development'
-        },
-        recordHolder: 'Max Verstappen',
-        recordTime: '1:33.847',
-        fastestCorner: 'Turn 3',
-        avgSpeed: '~185 km/h',
-        drs: true
-    },
-    {
-        id: 14,
-        name: 'Interlagos - Autódromo José Carlos Pace',
-        country: 'Brazil',
-        type: 'Street',
-        founded: 1990,
-        length: 4.309,
-        turns: 15,
-        emoji: '🇧🇷',
-        image: '',
-        wikiTitle: 'Autódromo José Carlos Pace',
-        description: 'Tight urban circuit with weather challenges and demanding conditions.',
-        characteristics: [
-            'Tight street circuit',
-            'Variable weather exposure',
-            'Medium-speed corners',
-            'Challenging visibility'
-        ],
-        engineeringChallenges: {
-            suspension: 'High downforce street setup; street impacts',
-            aerodynamics: 'High downforce; weather-sensitive setup',
-            braking: 'Frequent, heavy braking events in quick succession',
-            tires: 'Intermediate compounds frequently; wet weather adaptability'
-        },
-        recordHolder: 'Juan Manuel Fangio',
-        recordTime: '1:25.305',
-        fastestCorner: 'Turn 3',
-        avgSpeed: '~180 km/h',
-        drs: false
-    },
-    {
-        id: 15,
-        name: 'Baku City Circuit',
-        country: 'Azerbaijan',
-        type: 'Street',
-        founded: 2016,
-        length: 6.003,
-        turns: 18,
-        emoji: '🏗️',
-        image: '',
-        wikiTitle: 'Baku City Circuit',
-        description: 'Street circuit with long straights and demanding technical sections.',
-        characteristics: [
-            'Long main straight',
-            'Mix of street racing and wider sections',
-            'Technical chicanes',
-            'High-speed final sector'
-        ],
-        engineeringChallenges: {
-            suspension: 'Medium downforce street setup; balance required',
-            aerodynamics: 'Medium downforce; long straight optimization',
-            braking: 'Heavy braking zones on main straight',
-            tires: 'Medium compounds; street and permanent mix'
-        },
-        recordHolder: 'Charles Leclerc',
-        recordTime: '1:43.009',
-        fastestCorner: 'Turn 3-4',
-        avgSpeed: '~190 km/h',
-        drs: true
-    }
-];
 
 const TELEMETRY_DATA = [
     {
@@ -771,6 +319,10 @@ class UIManager {
     }
 
     renderCircuits() {
+        if (typeof CIRCUITS_DATA === 'undefined') {
+            console.error('CIRCUITS_DATA not loaded — include circuits-data.js before script.js');
+            return;
+        }
         this.pageType = 'circuits';
         this.allData = CIRCUITS_DATA;
         this.filteredData = CIRCUITS_DATA;
@@ -869,12 +421,15 @@ class UIManager {
         }
 
         const placeholder = this._cardPlaceholderDataUri();
-        container.innerHTML = paginated.map(circuit => `
+        container.innerHTML = paginated.map(circuit => {
+            const cardImage = F1ImageService.getCardImage(circuit);
+            return `
             <div class="col-lg-4 col-md-6">
                 <div class="circuit-card" onclick="uiManager.showCircuitModal(${circuit.id})" 
                      data-bs-toggle="modal" data-bs-target="#circuitModal">
                     <div class="card-image-wrapper">
-                        <img src="${circuit.image || placeholder}" data-wiki-title="${circuit.wikiTitle || ''}" alt="${circuit.name}" class="card-image" loading="lazy">
+                        <img src="${cardImage || placeholder}" alt="${circuit.name}" class="card-image circuit-card-image" loading="lazy"
+                             onerror="this.onerror=null;this.src='${placeholder}'">
                         <div class="card-overlay">${circuit.emoji}</div>
                     </div>
                     <div class="card-body">
@@ -889,14 +444,13 @@ class UIManager {
                     </div>
                 </div>
             </div>
-        `).join('');
+        `;
+        }).join('');
 
         // Add fade-in animation
         container.querySelectorAll('.circuit-card').forEach((card, index) => {
             card.style.animation = `fadeInUp 0.5s ease-out ${index * 0.1}s backwards`;
         });
-
-        this._resolveWikiImagesWithin(container);
     }
 
     _renderTelemetryCards() {
@@ -1030,15 +584,24 @@ class UIManager {
         const circuit = CIRCUITS_DATA.find(c => c.id === circuitId);
         if (!circuit) return;
 
+        const cardImage = F1ImageService.getCardImage(circuit);
+        const trackMap = F1ImageService.getTrackMap(circuit);
+        const placeholder = this._cardPlaceholderDataUri();
+
         document.getElementById('modalTitle').textContent = circuit.name;
         document.getElementById('modalBody').innerHTML = `
             <div class="modal-image-container">
-                <img src="${circuit.image}" alt="${circuit.name}" class="modal-image" onerror="this.src='https://via.placeholder.com/600x400?text=${circuit.name}'">
+                <img src="${cardImage || placeholder}" alt="${circuit.name}" class="modal-image"
+                     onerror="this.onerror=null;this.src='${placeholder}'">
+            </div>
+            <div class="circuit-map-container">
+                <h6>Circuit Map</h6>
+                <img src="${trackMap}" alt="${circuit.name} track layout" class="circuit-map-image" loading="lazy">
             </div>
             <div class="circuit-details">
-                <p><strong>Location:</strong> ${circuit.country}</p>
+                <p><strong>Location:</strong> ${circuit.city ? `${circuit.city}, ` : ''}${circuit.country}</p>
                 <p><strong>Type:</strong> ${circuit.type}</p>
-                <p><strong>Founded:</strong> ${circuit.founded}</p>
+                <p><strong>First Grand Prix:</strong> ${circuit.founded}</p>
                 <p><strong>Track Length:</strong> ${circuit.length} km</p>
                 <p><strong>Number of Turns:</strong> ${circuit.turns}</p>
                 <p><strong>DRS Zones:</strong> ${circuit.drs ? '✅ Yes' : '❌ No'}</p>
@@ -1072,15 +635,15 @@ class UIManager {
                 <h6>Track Records</h6>
                 <div class="specs-grid">
                     <div class="spec-item">
-                        <div class="spec-label">🏆 Record Holder</div>
+                        <div class="spec-label">🏆 Lap Record Holder</div>
                         <div class="spec-value">${circuit.recordHolder}</div>
                     </div>
                     <div class="spec-item">
-                        <div class="spec-label">⏱️ Record Time</div>
+                        <div class="spec-label">⏱️ Lap Record</div>
                         <div class="spec-value">${circuit.recordTime}</div>
                     </div>
                     <div class="spec-item">
-                        <div class="spec-label">📍 Fastest Corner</div>
+                        <div class="spec-label">📍 Notable Corner</div>
                         <div class="spec-value">${circuit.fastestCorner}</div>
                     </div>
                 </div>
@@ -1363,6 +926,27 @@ class UIManager {
         const workers = Array.from({ length: Math.max(1, concurrency) }, () => worker());
         await Promise.all(workers);
         return results.filter(Boolean);
+    }
+}
+
+class F1ImageService {
+    static CARD_BASE = 'https://media.formula1.com/image/upload/c_lfill,w_800,q_auto/fom-website/static-assets/2026/races/card/';
+    static HEADER_BASE = 'https://media.formula1.com/image/upload/c_lfill,w_800,q_auto/content/dam/fom-website/2018-redesign-assets/Racehub%20header%20images%2016x9/';
+    static MAP_BASE = 'https://media.formula1.com/image/upload/c_fit,h_420,q_auto/content/dam/fom-website/2018-redesign-assets/Circuit%20maps%2016x9/';
+
+    static getCardImage(circuit) {
+        if (circuit?.f1CardSlug) {
+            return `${this.CARD_BASE}${circuit.f1CardSlug}.webp`;
+        }
+        if (circuit?.f1HeaderName) {
+            return `${this.HEADER_BASE}${encodeURIComponent(circuit.f1HeaderName)}.webp`;
+        }
+        return '';
+    }
+
+    static getTrackMap(circuit) {
+        if (!circuit?.f1MapSlug) return '';
+        return `${this.MAP_BASE}${circuit.f1MapSlug}_Circuit.webp`;
     }
 }
 
