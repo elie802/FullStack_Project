@@ -199,20 +199,70 @@ p {
    PAGE HEADER
    =========================== */
 .page-header {
+    position: relative;
     background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
     color: var(--text-light);
-    padding: 4rem 2rem;
+    padding: 5rem 2rem;
     text-align: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.55) 0%,
+        rgba(0, 0, 0, 0.72) 50%,
+        rgba(0, 0, 0, 0.82) 100%
+    );
+    z-index: 0;
+}
+
+.page-header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(220, 0, 0, 0.18), transparent 55%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.page-header__content {
+    position: relative;
+    z-index: 1;
+}
+
+.page-header--circuits {
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/b/b9/Michael_Schumacher_Ferrari_248F1_2006_Brazil.jpg');
+}
+
+.page-header--telemetry {
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/8/80/Mercedes_F1_W06_Hybrid.jpg');
+}
+
+.page-header--calendar {
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/6/6a/Winners_Trophy_Austrian_Grand_Prix_2017.jpg');
+    background-position: center 40%;
 }
 
 .page-header h1 {
     margin-bottom: 1rem;
-    color: var(--primary-color);
+    color: var(--text-light);
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
 }
 
 .page-header p {
     font-size: 1.2rem;
-    color: #aaa;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 62ch;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
 }
 
 /* ===========================
