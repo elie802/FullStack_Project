@@ -739,6 +739,7 @@ class UIManager {
         this.allData = [];
         this.currentFilter = '';
         this.pageType = 'circuits'; // Track which page we're on
+        this._seasonWinnersCache = new Map(); // key: `${year}:${round}`
     }
 
     _cardPlaceholderDataUri() {
@@ -1157,15 +1158,8 @@ class UIManager {
     }
 
     async _loadSeason(year, { scheduleContainer, summaryContainer }) {
-        const isFileProtocol = window.location.protocol === 'file:';
-
         summaryContainer.innerHTML = `
             <div class="col-12">
-                ${isFileProtocol ? `
-                    <div class="error-message mb-3">
-                        ℹ️ If you opened this page as a file, some browsers block API requests. Run a local server (or deploy) for guaranteed API access.
-                    </div>
-                ` : ''}
                 <div class="schedule-card">
                     <div class="schedule-circuit">Loading season ${year}…</div>
                     <div class="schedule-country">Fetching calendar and champion.</div>
@@ -1184,17 +1178,23 @@ class UIManager {
         try {
             const calendarUrl = `https://f1api.dev/api/${year}`;
             const championUrl = `https://f1api.dev/api/${year}/drivers-championship?limit=1`;
+            const constructorChampionUrl = `https://f1api.dev/api/${year}/constructors-championship?limit=1`;
 
-            const [calendarRes, championRes] = await Promise.all([
+            const [calendarRes, championRes, constructorRes] = await Promise.all([
                 fetch(calendarUrl),
                 fetch(championUrl),
+                fetch(constructorChampionUrl),
             ]);
 
             if (!calendarRes.ok) throw new Error(`Calendar request failed: ${calendarRes.status}`);
             if (!championRes.ok) throw new Error(`Champion request failed: ${championRes.status}`);
+            if (!constructorRes.ok) throw new Error(`Constructor champion request failed: ${constructorRes.status}`);
 
-            const calendarData = await calendarRes.json();
-            const championData = await championRes.json();
+            const [calendarData, championData, constructorData] = await Promise.all([
+                calendarRes.json(),
+                championRes.json(),
+                constructorRes.json(),
+            ]);
 
             const races = calendarData?.races || [];
             const standings = championData?.drivers_championship || [];
@@ -1205,10 +1205,16 @@ class UIManager {
             const championWins = champ?.wins ?? '—';
             const championTeam = champ?.team?.teamName ?? '—';
 
+            const constructorStandings = constructorData?.constructors_championship || [];
+            const constructorChamp = constructorStandings[0];
+            const constructorName = constructorChamp?.team?.teamName ?? 'Unknown';
+            const constructorPoints = constructorChamp?.points ?? '—';
+            const constructorWins = constructorChamp?.wins ?? '—';
+
             summaryContainer.innerHTML = `
                 <div class="col-12 col-lg-6">
                     <div class="schedule-card h-100">
-                        <div class="schedule-date">🏆 Season champion</div>
+                        <div class="schedule-date">🏆 Drivers champion</div>
                         <div class="schedule-circuit">${year} — ${championName}</div>
                         <div class="schedule-country">Team: ${championTeam}</div>
                         <div class="schedule-country" style="margin-top: 0.5rem;">Points: ${championPoints} • Wins: ${championWins}</div>
@@ -1216,10 +1222,10 @@ class UIManager {
                 </div>
                 <div class="col-12 col-lg-6">
                     <div class="schedule-card h-100">
-                        <div class="schedule-date">🗓️ Calendar</div>
-                        <div class="schedule-circuit">${races.length ? `${races.length} races` : 'No races found'}</div>
-                        <div class="schedule-country">Data source: f1api.dev</div>
-                        <div class="schedule-country" style="margin-top: 0.5rem;">Tip: pick another year to compare track mix and season context.</div>
+                        <div class="schedule-date">🏭 Constructors champion</div>
+                        <div class="schedule-circuit">${year} — ${constructorName}</div>
+                        <div class="schedule-country">Points: ${constructorPoints} • Wins: ${constructorWins}</div>
+                        <div class="schedule-country" style="margin-top: 0.5rem;">Calendar: ${races.length ? `${races.length} rounds` : 'No races found'}</div>
                     </div>
                 </div>
             `;
@@ -1236,7 +1242,9 @@ class UIManager {
                 return;
             }
 
-            scheduleContainer.innerHTML = races.map((race, index) => {
+            const enrichedRaces = await this._enrichRacesWithWinners(year, races);
+
+            scheduleContainer.innerHTML = enrichedRaces.map((race, index) => {
                 const raceDateStr = race?.schedule?.race?.date || race?.date || null;
                 const raceDate = raceDateStr ? new Date(raceDateStr) : null;
                 const formattedDate = raceDate
@@ -1251,8 +1259,8 @@ class UIManager {
                 const winnerTeam = race?.teamWinner?.teamName ?? null;
 
                 return `
-                    <div class="col-md-6 col-lg-4" style="animation: slideInUp 0.6s ease-out ${index * 0.04}s backwards;">
-                        <div class="schedule-card">
+                    <div class="col-md-6 col-lg-4 d-flex" style="animation: slideInUp 0.6s ease-out ${index * 0.04}s backwards;">
+                        <div class="schedule-card h-100 w-100">
                             <div class="schedule-date">🏁 Round ${race.round}</div>
                             <div class="schedule-circuit">${race.raceName || race.raceName === '' ? race.raceName : (race?.raceName ?? 'Grand Prix')}</div>
                             <div class="schedule-country">📍 ${circuitName}${locality ? ` — ${locality}` : ''}</div>
@@ -1280,6 +1288,81 @@ class UIManager {
                 </div>
             `;
         }
+    }
+
+    async _enrichRacesWithWinners(year, races) {
+        const now = Date.now();
+        const tasks = races.map((race) => async () => {
+            const round = String(race?.round ?? '');
+            if (!round) return race;
+
+            const cacheKey = `${year}:${round}`;
+            if (this._seasonWinnersCache.has(cacheKey)) {
+                return { ...race, ...this._seasonWinnersCache.get(cacheKey) };
+            }
+
+            const raceDateStr = race?.schedule?.race?.date || race?.date || null;
+            const raceTimeStr = race?.schedule?.race?.time || race?.time || null;
+            const plannedStart = raceDateStr ? new Date(`${raceDateStr}${raceTimeStr ? `T${raceTimeStr}` : ''}`).getTime() : null;
+            const isPast = plannedStart ? plannedStart < now : year < new Date().getFullYear();
+
+            // If API already provided winner, trust it.
+            if (race?.winner) {
+                const patch = { winner: race.winner, teamWinner: race.teamWinner || null };
+                this._seasonWinnersCache.set(cacheKey, patch);
+                return { ...race, ...patch };
+            }
+
+            // For past races, attempt a fallback fetch per round.
+            if (isPast) {
+                try {
+                    const res = await fetch(`https://f1api.dev/api/${year}/${round}/race`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        const resultWinner = data?.races?.results?.find(r => String(r.position) === '1') || data?.races?.results?.[0] || null;
+                        const driver = resultWinner?.driver || null;
+                        const team = resultWinner?.team || null;
+                        if (driver) {
+                            const patch = {
+                                winner: {
+                                    name: driver?.name ?? '',
+                                    surname: driver?.surname ?? '',
+                                },
+                                teamWinner: team ? { teamName: team?.teamName ?? '' } : null,
+                            };
+                            this._seasonWinnersCache.set(cacheKey, patch);
+                            return { ...race, ...patch };
+                        }
+                    }
+                } catch {
+                    // ignore
+                }
+            }
+
+            return race;
+        });
+
+        return await this._runWithConcurrency(tasks, 6);
+    }
+
+    async _runWithConcurrency(taskFns, concurrency) {
+        const results = new Array(taskFns.length);
+        let nextIndex = 0;
+
+        const worker = async () => {
+            while (nextIndex < taskFns.length) {
+                const idx = nextIndex++;
+                try {
+                    results[idx] = await taskFns[idx]();
+                } catch {
+                    results[idx] = await taskFns[idx]().catch(() => null);
+                }
+            }
+        };
+
+        const workers = Array.from({ length: Math.max(1, concurrency) }, () => worker());
+        await Promise.all(workers);
+        return results.filter(Boolean);
     }
 }
 
@@ -1339,7 +1422,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const pathname = window.location.pathname;
     const filename = pathname.substring(pathname.lastIndexOf('/') + 1) || 'index.html';
 
-    if (filename === 'index.html' || filename === '') {
+    if (filename === 'calendar.html') {
         uiManager.loadSeasonExplorer();
     } else if (filename === 'circuits.html') {
         uiManager.renderCircuits();

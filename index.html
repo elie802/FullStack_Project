@@ -22,6 +22,7 @@
                     <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="circuits.html">Circuits</a></li>
                     <li class="nav-item"><a class="nav-link" href="telemetry.html">Telemetry & Aero</a></li>
+                    <li class="nav-item"><a class="nav-link" href="calendar.html">Calendar & Champions</a></li>
                 </ul>
             </div>
         </div>
@@ -39,37 +40,7 @@
             <div class="cta-buttons">
                 <a href="circuits.html" class="btn btn-primary btn-lg">Explore Circuits</a>
                 <a href="telemetry.html" class="btn btn-outline-primary btn-lg">Technical Analysis</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Live Race Schedule Section -->
-    <section class="schedule-section py-5">
-        <div class="container">
-            <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3 mb-4">
-                <div class="text-center text-lg-start">
-                    <h2 class="mb-1">F1 Season Calendar & Champion</h2>
-                    <p class="text-muted mb-0">Browse any season from 1950 to today. Includes the season champion and the full race calendar.</p>
-                </div>
-
-                <div class="d-flex gap-2 justify-content-center justify-content-lg-end flex-wrap">
-                    <label class="visually-hidden" for="seasonYear">Season year</label>
-                    <select class="form-select" id="seasonYear" style="max-width: 180px;">
-                    </select>
-                    <button class="btn btn-primary" id="loadSeasonBtn" type="button">Load season</button>
-                </div>
-            </div>
-
-            <div id="season-summary" class="row g-4 mb-4">
-                <!-- Champion + summary injected by JS -->
-            </div>
-
-            <div id="schedule-container" class="row">
-                <div class="col-12 text-center">
-                    <div class="spinner-border" role="status">
-                        <span class="visually-hidden">Loading...</span>
-                    </div>
-                </div>
+                <a href="calendar.html" class="btn btn-secondary btn-lg">Calendar & Champions</a>
             </div>
         </div>
     </section>
@@ -82,19 +53,60 @@
                 <div class="col-md-4">
                     <div class="feature-card">
                         <h3>🏁 Circuit Analysis</h3>
-                        <p>Detailed breakdowns of 20+ F1 circuits with characteristics and engineering challenges.</p>
+                        <p>Explore detailed circuit dossiers: track geometry, aero philosophy, braking demands, and tire degradation patterns.</p>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="feature-card">
                         <h3>⚙️ Vehicle Setup</h3>
-                        <p>Suspension, aerodynamics, and engineering requirements for each circuit type.</p>
+                        <p>Learn how teams tune ride height, damping, wing level, and differential settings for very different circuit profiles.</p>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="feature-card">
                         <h3>📊 Telemetry Data</h3>
-                        <p>Real race data and technical specifications from actual F1 teams.</p>
+                        <p>Understand the sensors and metrics that matter: speed traces, throttle/brake overlays, ERS deployment, and aero balance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Explore Sections -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-4">Explore the project</h2>
+            <p class="text-center text-muted mb-5">Pick a module to start: circuits, vehicle systems, or the historical season explorer.</p>
+
+            <div class="row g-4">
+                <div class="col-md-4 d-flex">
+                    <div class="schedule-card w-100">
+                        <div class="schedule-date">🏁 Circuits</div>
+                        <div class="schedule-circuit">Track-by-track engineering</div>
+                        <div class="schedule-country">Street vs permanent layouts, downforce requirements, and setup priorities.</div>
+                        <div class="mt-3">
+                            <a class="btn btn-primary w-100" href="circuits.html">Open Circuits</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex">
+                    <div class="schedule-card w-100">
+                        <div class="schedule-date">⚙️ Telemetry & Aero</div>
+                        <div class="schedule-circuit">Vehicle systems explained</div>
+                        <div class="schedule-country">Aerodynamics, suspension, power unit, brakes, and tire performance trade-offs.</div>
+                        <div class="mt-3">
+                            <a class="btn btn-outline-primary w-100" href="telemetry.html">Open Telemetry</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex">
+                    <div class="schedule-card w-100">
+                        <div class="schedule-date">🗓️ Calendar & Champions</div>
+                        <div class="schedule-circuit">1950 → present</div>
+                        <div class="schedule-country">Browse any season, view drivers + constructors champions, and inspect every round with winners.</div>
+                        <div class="mt-3">
+                            <a class="btn btn-secondary w-100" href="calendar.html">Open Calendar</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -105,7 +117,7 @@
     <footer class="footer">
         <div class="container text-center">
             <p>&copy; 2026 F1 Circuit & Telemetry Analysis. Technical project for engineering education.</p>
-            <p class="small mt-2">Data sourced from Ergast F1 API and technical F1 documentation.</p>
+            <p class="small mt-2">Data sourced from f1api.dev and technical F1 documentation.</p>
         </div>
     </footer>
 

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Calendar & Champions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="f1-logo">⚡ F1 Analysis</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="circuits.html">Circuits</a></li>
+                    <li class="nav-item"><a class="nav-link" href="telemetry.html">Telemetry & Aero</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="calendar.html">Calendar & Champions</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Calendar & Champions</h1>
+            <p>Explore every season from 1950 to today, including race winners and championship results.</p>
+        </div>
+    </section>
+
+    <!-- Season Controls -->
+    <section class="py-4 bg-light">
+        <div class="container">
+            <div class="row g-3 align-items-end justify-content-between">
+                <div class="col-12 col-lg-7">
+                    <h2 class="mb-1" style="font-size: 1.6rem;">Season explorer</h2>
+                    <p class="text-muted mb-0">Select a year to load the full calendar plus drivers and constructors champions.</p>
+                </div>
+                <div class="col-12 col-lg-5">
+                    <div class="d-flex gap-2 justify-content-lg-end flex-wrap">
+                        <label class="visually-hidden" for="seasonYear">Season year</label>
+                        <select class="form-select" id="seasonYear" style="max-width: 200px;"></select>
+                        <button class="btn btn-primary" id="loadSeasonBtn" type="button">Load season</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Champions Summary -->
+    <section class="py-4">
+        <div class="container">
+            <div id="season-summary" class="row g-4">
+                <div class="col-12 text-center py-3">
+                    <div class="spinner-border" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calendar Grid -->
+    <section class="schedule-section py-4">
+        <div class="container">
+            <div id="schedule-container" class="row g-4">
+                <div class="col-12 text-center py-3">
+                    <div class="spinner-border" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 F1 Circuit & Telemetry Analysis. Technical project for engineering education.</p>
+            <p class="small mt-2">Season data sourced from f1api.dev.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
