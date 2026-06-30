@@ -269,6 +269,9 @@ p {
    FEATURES SECTION
    =========================== */
 .features-section {
+    position: relative;
+    z-index: 5;
+    isolation: isolate;
     padding: 5rem 2rem;
 }
 
@@ -508,6 +511,9 @@ p {
    FOOTER
    =========================== */
 .footer {
+    position: relative;
+    z-index: 5;
+    isolation: isolate;
     background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
     color: var(--text-light);
     padding: 3rem 2rem 1.5rem;
@@ -535,6 +541,18 @@ p {
     inset: 0;
     z-index: 0;
     pointer-events: none;
+}
+
+/* Any section rendered after .home-parallax shares the same root stacking
+   context as the fixed .parallax-stage. Because fixed/positioned elements
+   paint after static in-flow siblings regardless of source order, sections
+   below the hero must get their own stacking context (position + z-index +
+   isolation) or they will be painted underneath the fixed background and
+   disappear while scrolling. */
+.explore-section {
+    position: relative;
+    z-index: 5;
+    isolation: isolate;
 }
 
 .parallax-scene {
@@ -627,6 +645,9 @@ p {
    HOME: HISTORY TIMELINE
    =========================== */
 .home-history {
+    position: relative;
+    z-index: 5;
+    isolation: isolate;
     background: radial-gradient(900px 450px at 15% 20%, rgba(220,0,0,0.06), transparent 55%),
                 linear-gradient(180deg, #ffffff 0%, #fbfbfb 100%);
 }
